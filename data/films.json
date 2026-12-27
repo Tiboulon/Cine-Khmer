@@ -1,15 +1,327 @@
 [
- {"u":"a1-00"},{"u":"a1-01"},{"u":"a1-02"},{"u":"a1-03"},
- {"u":"a1-04","code":"A1-4","titre":"Tuk-tuk en fuite","genre":"Poursuite","affiche":"affiche04","img":"f4_",
-  "pitch":"Dara conduit un tuk-tuk. Ce soir, une cliente monte avec une lourde boîte en métal, et une moto noire les suit.",
-  "scenes":[
-   {"q":"q1","t":"Une cliente pressée","r":"« La banque, vite ! » Mealea serre une boîte en métal contre elle. Dara connaît toute la ville. Encore faut-il se comprendre.","sert":"Demander où se trouve un lieu.","m":"dara","f":"mealea"},
-   {"q":"q2","t":"Semez-le !","r":"Une moto noire apparaît dans le rétroviseur. Mealea crie les directions, Dara tourne le guidon.","sert":"Comprendre et donner un itinéraire.","m":"client","f":"mealea","action":"tuktuk"},
-   {"q":"q3","t":"La panne","r":"Le tuk-tuk tousse, fume et s'arrête. Moto, vélo, bus : tout est bon pour continuer.","sert":"Dire comment on se déplace, négocier une course.","m":"dara","f":"mealea"},
-   {"q":"q4","t":"Tous les soirs, la même moto","r":"Au café, les habitués voient tout. Cette moto noire, elle passe à quelle heure ? Souvent ? Jamais ?","sert":"Dire à quelle fréquence on fait les choses.","m":"habitue","f":"vendeuse"},
-   {"q":"q5","t":"Le prix de la boîte","r":"L'homme en noir ouvre une valise pleine de billets. Combien de riels pour une vieille boîte ?","sert":"Lire, dire et comprendre les grands nombres.","m":"noir","f":"cliente"}],
-  "fin":{"t":"Dans la boîte","r":"Mealea soulève le couvercle. Une bobine de film, intacte. Au fond de la salle, un vieil homme enlève ses lunettes. « Je croyais que cette copie n'existait plus. »"},
-  "projection":[["1",["សុំទោស ធនាគារនៅឯណា?","m","Excusez-moi, où est la banque ?"]],["2",["បត់ឆ្វេង","m","Tourne à gauche !"]],["2",["បត់ស្ដាំ","m","Tourne à droite !"]],["3",["បងជិះតុកតុកទេ?","m","Tu prends un tuk-tuk ?"]],["4",["រាល់ថ្ងៃ","f","Tous les jours."]],["5",["ថ្លៃពេក!","f","C'est trop cher !"]],["6",["គេថាកុននេះល្អណាស់","f","On dit que ce film est très bien."]]]},
- {"u":"a1-05"},{"u":"a1-06"},{"u":"a1-07"},{"u":"a1-08"},{"u":"a1-09"},{"u":"a1-10"},
- {"u":"a2-01"},{"u":"a2-02"},{"u":"a2-03"},{"u":"a2-04"},{"u":"a2-05"},{"u":"a2-06"},{"u":"a2-07"},{"u":"a2-08"},{"u":"a2-09"},{"u":"a2-10"},{"u":"a2-11"},{"u":"a2-12"}
+ {
+  "u": "a1-00",
+  "code": "A1-0",
+  "titre": "Silence, on apprend !",
+  "genre": "Making-of",
+  "affiche": "affiche00",
+  "img": "f0_",
+  "pitch": "Premier jour de tournage. Ton équipe t'attend, café à la main. Elle ne parle que khmer.",
+  "lokta": {
+   "debut": "Bienvenue. Ce cinéma n'est plus qu'un drap blanc, mais il a une équipe. Elle t'attend sur le plateau.",
+   "milieu": [
+    "Tu les as salués ? Bien. Maintenant, ils vont te parler, et vite.",
+    "Encore une scène, et on a un film. Court, mais un film."
+   ],
+   "avp": "Tout est tourné. J'ai gardé la clé d'une vieille salle. Ce soir, on l'ouvre au public.",
+   "fin": "Ton premier film est à l'affiche. Le suivant sera plus long, et tu parles déjà un peu."
+  },
+  "scenes": [
+   {
+    "q": "q1",
+    "t": "Premier matin",
+    "r": "Sept heures. Dara, le machiniste, et Mealea, ta première assistante, sont déjà là. Un tournage commence toujours pareil : on salue tout le monde.",
+    "sert": "Saluer, remercier, s'excuser.",
+    "m": "dara",
+    "f": "mealea"
+   },
+   {
+    "q": "q2",
+    "t": "Moins vite !",
+    "r": "Mealea déroule le plan de travail à toute allure. Tu as saisi un mot sur dix. Il va falloir lui demander de ralentir.",
+    "sert": "Dire que tu ne comprends pas, faire répéter.",
+    "m": "dara",
+    "f": "mealea"
+   },
+   {
+    "q": "q3",
+    "t": "Prise dix",
+    "r": "Dara annonce les prises au clap, en khmer. Compte avec lui. À dix, ce sera la bonne.",
+    "sert": "Compter jusqu'à dix.",
+    "m": "dara",
+    "f": "mealea",
+    "action": "amorce"
+   }
+  ],
+  "fin": {
+   "t": "La clé",
+   "r": "Lok Ta a tout regardé depuis le trottoir d'en face. Il sort une clé de sa poche. « Cinquante ans qu'elle n'a pas servi. Un film, ça se montre dans une salle. Elle est à toi. »"
+  },
+  "projection": [
+   [
+    "1",
+    [
+     "ជំរាបសួរ",
+     "f",
+     "Bonjour !"
+    ]
+   ],
+   [
+    "1",
+    [
+     "សួស្តី",
+     "m",
+     "Salut !"
+    ]
+   ],
+   [
+    "2",
+    [
+     "មិនយល់ទេ",
+     "f",
+     "Je ne comprends pas."
+    ]
+   ],
+   [
+    "2",
+    [
+     "សូមនិយាយយឺតៗ",
+     "f",
+     "Parlez lentement, s'il vous plaît."
+    ]
+   ],
+   [
+    "3",
+    [
+     "ប្រាំបួន",
+     "m",
+     "Neuf…"
+    ]
+   ],
+   [
+    "3",
+    [
+     "ដប់",
+     "m",
+     "Dix !"
+    ]
+   ],
+   [
+    "4",
+    [
+     "អរគុណច្រើន",
+     "f",
+     "Merci beaucoup."
+    ]
+   ]
+  ],
+  "adapte": [
+   [
+    "Un vieux moine arrive.",
+    "Un vieux monsieur arrive sur le plateau."
+   ],
+   [
+    "Un vieux moine te répond",
+    "Un vieux monsieur te répond"
+   ],
+   [
+    "Un garde te propose du thé.",
+    "Le régisseur te propose du café."
+   ],
+   [
+    "L'instructeur parle trop vite.",
+    "Ton assistante parle trop vite."
+   ],
+   [
+    "Que demande l'instructeur ?",
+    "Que demande Mealea ?"
+   ],
+   [
+    "épée",
+    "caméra"
+   ],
+   [
+    "bouclier",
+    "projecteur"
+   ]
+  ]
+ },
+ {
+  "u": "a1-01"
+ },
+ {
+  "u": "a1-02"
+ },
+ {
+  "u": "a1-03"
+ },
+ {
+  "u": "a1-04",
+  "code": "A1-4",
+  "titre": "Tuk-tuk en fuite",
+  "genre": "Poursuite",
+  "affiche": "affiche04",
+  "img": "f4_",
+  "pitch": "Dara conduit un tuk-tuk. Ce soir, une cliente monte avec une lourde boîte en métal, et une moto noire les suit.",
+  "scenes": [
+   {
+    "q": "q1",
+    "t": "Une cliente pressée",
+    "r": "« La banque, vite ! » Mealea serre une boîte en métal contre elle. Dara connaît toute la ville. Encore faut-il se comprendre.",
+    "sert": "Demander où se trouve un lieu.",
+    "m": "dara",
+    "f": "mealea"
+   },
+   {
+    "q": "q2",
+    "t": "Semez-le !",
+    "r": "Une moto noire apparaît dans le rétroviseur. Mealea crie les directions, Dara tourne le guidon.",
+    "sert": "Comprendre et donner un itinéraire.",
+    "m": "client",
+    "f": "mealea",
+    "action": "tuktuk"
+   },
+   {
+    "q": "q3",
+    "t": "La panne",
+    "r": "Le tuk-tuk tousse, fume et s'arrête. Moto, vélo, bus : tout est bon pour continuer.",
+    "sert": "Dire comment on se déplace, négocier une course.",
+    "m": "dara",
+    "f": "mealea"
+   },
+   {
+    "q": "q4",
+    "t": "Tous les soirs, la même moto",
+    "r": "Au café, les habitués voient tout. Cette moto noire, elle passe à quelle heure ? Souvent ? Jamais ?",
+    "sert": "Dire à quelle fréquence on fait les choses.",
+    "m": "habitue",
+    "f": "vendeuse"
+   },
+   {
+    "q": "q5",
+    "t": "Le prix de la boîte",
+    "r": "L'homme en noir ouvre une valise pleine de billets. Combien de riels pour une vieille boîte ?",
+    "sert": "Lire, dire et comprendre les grands nombres.",
+    "m": "noir",
+    "f": "cliente"
+   }
+  ],
+  "fin": {
+   "t": "Dans la boîte",
+   "r": "Mealea soulève le couvercle. Une bobine de film, intacte. Au fond de la salle, un vieil homme enlève ses lunettes. « Je croyais que cette copie n'existait plus. »"
+  },
+  "projection": [
+   [
+    "1",
+    [
+     "សុំទោស ធនាគារនៅឯណា?",
+     "m",
+     "Excusez-moi, où est la banque ?"
+    ]
+   ],
+   [
+    "2",
+    [
+     "បត់ឆ្វេង",
+     "m",
+     "Tourne à gauche !"
+    ]
+   ],
+   [
+    "2",
+    [
+     "បត់ស្ដាំ",
+     "m",
+     "Tourne à droite !"
+    ]
+   ],
+   [
+    "3",
+    [
+     "បងជិះតុកតុកទេ?",
+     "m",
+     "Tu prends un tuk-tuk ?"
+    ]
+   ],
+   [
+    "4",
+    [
+     "រាល់ថ្ងៃ",
+     "f",
+     "Tous les jours."
+    ]
+   ],
+   [
+    "5",
+    [
+     "ថ្លៃពេក!",
+     "f",
+     "C'est trop cher !"
+    ]
+   ],
+   [
+    "6",
+    [
+     "គេថាកុននេះល្អណាស់",
+     "f",
+     "On dit que ce film est très bien."
+    ]
+   ]
+  ],
+  "avance": "Un avant-goût : les films A1-1 à A1-3 sont encore en préparation. Celui-ci est plus difficile. Prends ton temps avec le lexique.",
+  "lokta": {
+   "debut": "Une poursuite en tuk-tuk ! C'est plus difficile que le premier : apprends bien les mots avant de tourner.",
+   "milieu": [
+    "Belle prise. Il en reste, et le public attend déjà dehors.",
+    "Un bon film, c'est comme une langue : une scène après l'autre.",
+    "Dans ma jeunesse, on tournait la nuit. Il faisait moins chaud."
+   ],
+   "avp": "Tout est tourné. J'allume l'enseigne : ce soir, c'est l'avant-première !",
+   "fin": "Ton film tourne tous les soirs. Dans la boîte, il y avait une adresse… mais ça, c'est une autre bobine."
+  }
+ },
+ {
+  "u": "a1-05"
+ },
+ {
+  "u": "a1-06"
+ },
+ {
+  "u": "a1-07"
+ },
+ {
+  "u": "a1-08"
+ },
+ {
+  "u": "a1-09"
+ },
+ {
+  "u": "a1-10"
+ },
+ {
+  "u": "a2-01"
+ },
+ {
+  "u": "a2-02"
+ },
+ {
+  "u": "a2-03"
+ },
+ {
+  "u": "a2-04"
+ },
+ {
+  "u": "a2-05"
+ },
+ {
+  "u": "a2-06"
+ },
+ {
+  "u": "a2-07"
+ },
+ {
+  "u": "a2-08"
+ },
+ {
+  "u": "a2-09"
+ },
+ {
+  "u": "a2-10"
+ },
+ {
+  "u": "a2-11"
+ },
+ {
+  "u": "a2-12"
+ }
 ]

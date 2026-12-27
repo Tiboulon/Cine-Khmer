@@ -4,6 +4,11 @@ import { icon } from './icons.js';
 import { writePad } from './write.js';
 import { portrait } from './portraits.js';
 
+// Version du jeu. VF : la prononciation passe devant, en grand, et l'écriture khmère reste en petit dessous.
+let VF = false;
+export const setVersion = v => { VF = v === 'vf'; };
+export const deuxLignes = (km, tr) => VF ? `<span class="vf"><span class="tr">${tr}</span><span class="km">${km}</span></span>` : `<span class="km">${km}</span><span class="tr">${tr}</span>`;
+
 const KINDS = {
   card: 'Découverte', gram: 'Point de grammaire',
   c: 'Choisis la bonne réponse', g: 'Complète la phrase', l: 'Écoute', num: 'Nombres', dlg: 'Dialogue',
@@ -22,10 +27,12 @@ export function kmHTML(s, ctx, it, isOpt) {
     return s.split(/([ក-៿][ក-៿​ ?!.,]*[ក-៿?!]|[ក-៿])/).map((p, k) => {
       if (k % 2 === 0) return esc(p);
       const t = translit(p);
+      if (VF && t) return `<b class="ph">${esc(t)}</b>`;
       return `<span class="km">${esc(p)}</span>${t ? ` <span class="tr tri">(${esc(t)})</span>` : ''}`;
     }).join('');
   }
   if (!(isOpt && it?.hideOptTr)) tr = it?.tr?.[s] ?? (ctx?.translit ? translit(s) || (it?.key?.startsWith?.('exam.') ? LETTER[s] || '' : '') : '');
+  if (VF && tr && !it?.key?.startsWith?.('script.')) return deuxLignes(esc(s), esc(tr.replace(/=\?$/, '= ?')));
   return `<span class="km">${esc(s)}</span>${tr ? `<span class="tr">${esc(tr)}</span>` : ''}`;
 }
 const spk = icon('speaker', { frame: false, size: 26 });
@@ -211,7 +218,8 @@ const renderers = {
     } else if (it.t === 'g') {
       const q = esc(it.q).replace('___', '<wbr><span style="display:inline-block;border-bottom:2px solid var(--gold);width:2.6em;height:1em;vertical-align:baseline"></span><wbr>');
       const trq = ctx.translit ? it.q.split('___').map(p => translit(p) || '').join(' ___ ').replace(/\s+/g, ' ').trim() : '';
-      top = `<p class="prompt"><span class="km">${q}</span>${trq ? `<span class="tr">${esc(trq)}</span>` : ''}${it.fr ? `<span class="tr trfr" style="font-style:normal">${esc(it.fr)}</span>` : ''}</p>`;
+      const trou = trq && esc(trq).replace('___', '<span class="trou"></span>');
+      top = `<p class="prompt">${VF && trq ? `<span class="vf"><span class="tr">${trou}</span><span class="km">${esc(it.q).replace('___', '…')}</span></span>` : `<span class="km">${q}</span>${trq ? `<span class="tr">${esc(trq)}</span>` : ''}`}${it.fr ? `<span class="tr trfr" style="font-style:normal">${esc(it.fr)}</span>` : ''}</p>`;
     } else {
       top = `${it.ctx ? `<div class="ctx">${kmHTML(it.ctx, ctx)}</div>` : ''}${bigBlock(it)}<p class="prompt">${kmHTML(it.q, ctx)}</p>`;
     }
@@ -430,7 +438,12 @@ renderers.wr = (el, it, ctx, api, head) => {
 /* ---------- Fiches de grammaire (data/grammar.json) ---------- */
 const KM_RUN = /[◌ក-៿​]+/g;
 // Texte français où les mots khmers deviennent des boutons à écouter (quand le son existe)
-export function kmProse(s, plain) {
+export function kmProse(s, plain, tr) {
+  if (tr) return esc(s).replace(KM_RUN, m => {
+    const t = translit(m), son = !plain && hasAudio(m) ? `data-say="${m}"` : 'disabled'; if (!t) return `<span class="km">${m}</span>`;
+    if (plain) return VF ? `<b class="ph">${esc(t)}</b>` : `<span class="km">${m}</span> <span class="tr tri">(${esc(t)})</span>`;
+    return VF ? `<button class="gkw ph" ${son}>${esc(t)}</button>` : `<button class="gkw km" ${son}>${m}</button> <span class="tr tri">(${esc(t)})</span>`;
+  });
   return esc(s).replace(KM_RUN, m => !plain && hasAudio(m) ? `<button class="gkw km" data-say="${m}">${m}</button>` : `<span class="km">${m}</span>`);
 }
 // Met en or les mots grammaticaux de la fiche dans un exemple, sans couper une syllabe
@@ -449,16 +462,17 @@ function hlKm(km, marks) {
 function gramTok(t) {
   if (Array.isArray(t)) return `<span class="galt">${t.map(gramTok).join('<span class="gor">ou</span>')}</span>`;
   if (/^\[.*\]$/.test(t)) return `<span class="gslot">${esc(t.slice(1, -1))}</span>`;
-  if (isKm(t)) return `<button class="gkm" ${hasAudio(t) ? `data-say="${esc(t)}"` : 'disabled'}><span class="km">${esc(t)}</span>${translit(t) && !translit(t).includes('…') ? `<span class="tr">${esc(translit(t))}</span>` : ''}</button>`;
+  if (isKm(t)) return `<button class="gkm" ${hasAudio(t) ? `data-say="${esc(t)}"` : 'disabled'}>${translit(t) && !translit(t).includes('…') ? deuxLignes(esc(t), esc(translit(t))) : `<span class="km">${esc(t)}</span>`}</button>`;
   return `<span class="gtxt">${esc(t)}</span>`;
 }
 export function gramCardHTML(g, ctx, theme) {
-  const ex = (g.ex || []).map(([km, fr]) => `<div class="gexl">${hasAudio(km) ? playSm(km) : '<span class="gnos"></span>'}<div class="grow"><div class="km">${hlKm(km, g.marks)}</div>${ctx?.translit && translit(km) ? `<div class="tr">${esc(translit(km))}</div>` : ''}<div class="small muted trfr">${esc(fr)}</div></div></div>`).join('');
+  const tr = !!ctx?.translit;
+  const ex = (g.ex || []).map(([km, fr]) => `<div class="gexl">${hasAudio(km) ? playSm(km) : '<span class="gnos"></span>'}<div class="grow">${ctx?.translit && translit(km) ? deuxLignes(hlKm(km, g.marks), esc(translit(km))) : `<div class="km">${hlKm(km, g.marks)}</div>`}<div class="small muted trfr">${esc(fr)}</div></div></div>`).join('');
   return `<div class="gcard"><div class="ghead">${icon('w_book', { frame: false, size: 18 })} <span>Point de grammaire</span>${theme ? ` · ${esc(theme)}` : ''}</div>
-    <h3 class="gtitle">${kmProse(g.title)}</h3>
-    <p class="grule">${kmProse(g.rule)}</p>
+    <h3 class="gtitle">${kmProse(g.title, false, tr)}</h3>
+    <p class="grule">${kmProse(g.rule, false, tr)}</p>
     ${(g.formulas || []).map(f => `<div class="gform">${f.cap ? `<div class="gcap">${esc(f.cap)}</div>` : ''}<div class="gblocks">${f.b.map(gramTok).join('<span class="gplus">+</span>')}</div></div>`).join('')}
     <div class="gex">${ex}</div>
-    ${g.trap ? `<div class="gnote trap"><b>Piège</b> ${kmProse(g.trap)}</div>` : ''}
-    ${g.tip ? `<div class="gnote tip"><b>Astuce</b> ${kmProse(g.tip)}</div>` : ''}</div>`;
+    ${g.trap ? `<div class="gnote trap"><b>Piège</b> ${kmProse(g.trap, false, tr)}</div>` : ''}
+    ${g.tip ? `<div class="gnote tip"><b>Astuce</b> ${kmProse(g.tip, false, tr)}</div>` : ''}</div>`;
 }

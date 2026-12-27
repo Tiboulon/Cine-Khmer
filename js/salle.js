@@ -1,7 +1,8 @@
 // La Salle : le décor calculé en 3D, les fauteuils, le public, et les objets que le joueur pose où il veut.
 import { $, $$, esc, sfx, speak, toast, modal, sleep, shuffle } from './core.js';
 import { ic } from './icons.js';
-import { E, sauver, OBJETS, PRIX, riel, prestige, jour } from './etat.js';
+import { E, sauver, OBJETS, PRIX, riel, prestige, jour, prononce } from './etat.js';
+import { kmHTML } from './ex.js';
 import { Vue, calme } from './plateau.js';
 import { confettis } from './outils.js';
 let J = null; export const salleJSON = async () => J ||= await (await fetch('data/salle.json')).json();
@@ -45,15 +46,15 @@ export async function pageSalle(el, ctx) {
   }
   const libre = () => { const T = [[7.4, 1.0], [5.9, 1.0], [4.4, 1.0], [2.9, 1.0], [1.0, 1.1], [1.0, 2.9], [1.0, 4.6], [1.0, 6.4], [8.5, 1.4]]; return T.find(([x, y]) => !E.salle.obj.some(o => o.x != null && Math.hypot(o.x - x, o.y - y) < 1)) || [4 + Math.random() * 2, 1]; };
   async function soir() {
-    if (!Object.keys(E.avp).length) { sfx('ko'); return toast('Il te faut un film à montrer. Termine le tournage de « Tuk-tuk en fuite ».', 3600); }
+    if (!Object.keys(E.avp).length) { sfx('ko'); return toast('Il te faut un film à montrer. Va jusqu\'à ton avant-première.', 3600); }
     if (E.pel < COUT) { sfx('ko'); return toast('Plus assez de pellicule. Tourne une scène pour en gagner.', 3200); }
     E.pel -= COUT; ctx.hud(); scrollTo({ top: 0, behavior: 'smooth' }); const n = Math.min(15, 6 + Math.floor(prestige() / 22) + (Math.random() * 3 | 0)), prix = { bois: 2000, velours: 3000, or: 5000 }[E.salle.siege], ordre = shuffle(S.places.map((_, i) => i)).slice(0, n), et = S.places.map(() => null);
     E.riels += n * prix; E.soir = { j: jour(), n: (E.soir.j === jour() ? E.soir.n : 0) + 1 }; sauver();   // la recette est rangée tout de suite : quitter la page ne fait rien perdre
-    B.innerHTML = `<h3 class="center" style="font-size:1.7rem;margin-top:14px">Tuk-tuk en fuite</h3><p class="center muted" data-m>Le public arrive…</p><p class="center" style="font:400 2.2rem Calistoga;color:var(--or-vif)" data-r>${riel(0)}</p>`; S.public(et); let g = 0;
+    B.innerHTML = `<h3 class="center" style="font-size:1.7rem;margin-top:14px">${esc(ctx.film.titre)}</h3><p class="center muted" data-m>Le public arrive…</p><p class="center" style="font:400 2.2rem Calistoga;color:var(--or-vif)" data-r>${riel(0)}</p>`; S.public(et); let g = 0;
     for (const i of ordre) { et[i] = [Math.random() * 8 | 0, 'calme']; S.public(et); g += prix; const r = $('[data-r]', B); if (!r) return; r.textContent = riel(g); sfx('coin'); await sleep(calme() ? 10 : 190); }
     const box = $('[data-s]', el); if (!box) return; box.classList.add('noir'); $('[data-m]', B).textContent = 'Le film commence.'; await sleep(1100);
     for (let k = 0; k < 5; k++) { if (!box.isConnected) return; ordre.forEach(i => { if (Math.random() < .45) et[i] = [et[i][0], Math.random() < .75 ? 'joie' : 'calme']; }); S.public(et); await sleep(560); }
     speak('គេថាកុននេះល្អណាស់'); box.classList.remove('noir'); ordre.forEach(i => et[i] = [et[i][0], 'joie']); S.public(et); confettis(50); sfx('win'); ctx.hud(); await sleep(900);
-    await modal(`<h2>Belle soirée !</h2><p>${n} spectateurs à ${riel(prix)}. Un spectateur, à la sortie :</p><p class="km" lang="km">គេថាកុននេះល្អណាស់</p><p class="muted">« On dit que ce film est très bien. »</p><p style="font:400 1.7rem Calistoga;color:var(--or-vif);margin:0">+ ${riel(g)}</p>`, [{ t: 'Encaisser' }]); tout(); bas(); }
+    await modal(`<h2>Belle soirée !</h2><p>${n} spectateurs à ${riel(prix)}. Un spectateur, à la sortie :</p><p style="font-size:1.25rem">${kmHTML('គេថាកុននេះល្អណាស់', { translit: prononce() })}</p><p class="muted">« On dit que ce film est très bien. »</p><p style="font:400 1.7rem Calistoga;color:var(--or-vif);margin:0">+ ${riel(g)}</p>`, [{ t: 'Encaisser' }]); tout(); bas(); }
   tout(); bas();
 }

@@ -1,128 +1,141 @@
 // Ciné Khmer : démarrage et écrans
-import { $, $$, esc, sfx, speak, toast, modal, sleep, shuffle, isKm, loadAudioManifest, setTranslit, setRepeat, encodeHearth, decodeHearth, hasAudio, translit, prefetchAudio } from './core.js';
-import { gramCardHTML, wireSay, kmHTML } from './ex.js';
+import { $, $$, esc, sfx, speak, toast, modal, sleep, shuffle, isKm, loadAudioManifest, setTranslit, setRepeat, encodeHearth, decodeHearth, prefetchAudio } from './core.js';
+import { kmHTML } from './ex.js';
 import { audioSettings, setScene } from './audio.js';
+import { setScript } from './ecriture.js';
 import { ic } from './icons.js';
 import { VERSION } from './config.js';
-import { E, charger, sauver, remplacer, recommencer, etage, prestige, PALIERS, riel, etoiles } from './etat.js';
+import { E, charger, sauver, remplacer, recommencer, etage, prestige, PALIERS, riel, etoiles, prononce } from './etat.js';
 import { Plateau, PLANS } from './plateau.js';
-import { et, grosses, confettis, plein } from './outils.js';
+import { et, grosses, confettis, plein, bulle, annonce, typographie } from './outils.js';
 import { questions, itemsDe, preparer } from './tournage.js';
+import { repeter, ouvreLexique, ouvreGrammaire, fichesDe, motsDe } from './repetition.js';
+import { choisir, applique, sigle, VERSIONS } from './version.js';
+import { accueillir } from './accueil.js';
+import { affichiste, lettresVues } from './affichiste.js';
+import { amorce } from './amorce.js';
 import { Salle, pageSalle, salleJSON } from './salle.js';
 import { projeter } from './projection.js';
 
 const D = { films: [], unites: {} }, json = u => fetch(u).then(r => { if (!r.ok) throw new Error(u); return r.json(); });
 const app = $('#app'); let onglet = 'cine';
-const F = () => D.films.find(f => f.titre);                       // le film à l'affiche (un seul dans cette version)
+const FILMS = () => D.films.filter(f => f.titre), F = () => FILMS().find(f => E.avp[f.u] == null) || FILMS().at(-1);   // le film en cours : le premier qui n'a pas eu son avant-première
+const vus = () => FILMS().filter(f => faites(f) || E.avp[f.u] != null || f === F());                                   // ceux dont on montre le lexique et la grammaire
 const U = f => D.unites[f.u], cle = (f, s) => `${f.u}.${s.q}`, note = (f, s) => E.scenes[cle(f, s)]?.e || 0;
 const faites = f => f.scenes.filter(s => note(f, s)).length, prete = f => faites(f) === f.scenes.length;
-const prochaine = f => f.scenes.findIndex(s => !note(f, s));
+const prochaine = f => f.scenes.findIndex(s => !note(f, s)), debut = () => !Object.keys(E.scenes).length;
 const FACADES = ['', 'Le drap blanc', 'La salle de quartier', 'Le ciné du boulevard', 'Le Palace', 'Le Festival'];
-const hudHTML = () => `<div class="hud"><span class="puce">${ic('riel', 28)}<span data-ri>${riel(E.riels)}</span></span><span class="puce">${ic('bobine', 28)}<span data-pe>${E.pel} m</span></span><span class="puce fin">${ic('etoile', 28)}${etoiles()}</span></div>`;
+// Tout ne s'ouvre pas d'un coup : Films après la première scène, Salle quand le cinéma a ses murs
+const ouverts = () => ['cine', ...(debut() ? [] : ['films']), ...(etage() >= 2 ? ['salle'] : []), 'opt'];
+const hudHTML = () => `<div class="hud">${debut() ? '' : `<span class="puce">${ic('riel', 28)}<span data-ri>${riel(E.riels)}</span></span><span class="puce">${ic('bobine', 28)}<span data-pe>${E.pel} m</span></span>`}<button class="puce fin" data-version aria-label="Version ${sigle(E.opts.version)}. Changer">${sigle(E.opts.version)}</button></div>`;
 const hud = () => { const a = $('[data-ri]'), b = $('[data-pe]'); if (a) a.textContent = riel(E.riels); if (b) b.textContent = E.pel + ' m'; };
-const avance = () => { const n = etage(), a = PALIERS[n], b = PALIERS[n + 1]; return b ? Math.round((prestige() - a) / (b - a) * 100) : 100; };
-const nav = () => `<nav class="nav">${[['cine', 'ticket', 'Cinéma'], ['films', 'clap', 'Films'], ['salle', 'siege', 'Salle'], ['opt', 'travaux', 'Options']].map(([k, i, t]) => `<button data-nav="${k}" ${k === onglet ? 'aria-current="page"' : ''}>${ic(i, 36)}${t}</button>`).join('')}</nav>`;
-function va(k) { onglet = k; setScene('menu'); app.className = k === 'cine' ? '' : 'fixe'; app.innerHTML = `${hudHTML()}<main></main>${nav()}`; $$('[data-nav]', app).forEach(b => b.onclick = () => { sfx('tap'); va(b.dataset.nav); }); scrollTo(0, 0); ({ cine: accueil, films: films, salle: salle, opt: options })[k]($('main', app)); }
-const salle = el => { el.className = 'page'; pageSalle(el, { hud, avance, grandit }); };
+const avance = () => { const n = etage(), a = PALIERS[n], b = PALIERS[n + 1]; return b ? Math.max(0, Math.round((prestige() - a) / (b - a) * 100)) : 100; };
+const nav = () => { const L = [['cine', 'ticket', 'Cinéma'], ['films', 'clap', 'Films'], ['salle', 'siege', 'Salle'], ['opt', 'travaux', 'Options']].filter(x => ouverts().includes(x[0])); return `<nav class="nav" style="grid-template-columns:repeat(${L.length},1fr)">${L.map(([k, i, t]) => `<button data-nav="${k}" ${k === onglet ? 'aria-current="page"' : ''}>${ic(i, 36)}${t}</button>`).join('')}</nav>`; };
+function va(k) { if (!ouverts().includes(k)) k = 'cine'; onglet = k; setScene('menu'); app.className = k === 'cine' ? '' : 'fixe'; app.innerHTML = `${hudHTML()}<main></main>${nav()}`; $$('[data-nav]', app).forEach(b => b.onclick = () => { sfx('tap'); va(b.dataset.nav); }); $('[data-version]', app).onclick = async () => { sfx('tap'); await choisir(); va(onglet); }; scrollTo(0, 0); ({ cine: accueil, films: films, salle: salle, opt: options })[k]($('main', app)); }
+const salle = el => { el.className = 'page'; pageSalle(el, { hud, avance, grandit, film: FILMS().filter(f => E.avp[f.u] != null).at(-1) }); };
 
 /* ---------- Cinéma ---------- */
-function mot(f) {
-  const k = prochaine(f), n = faites(f);
-  if (!n) return ['Lok Ta, le projectionniste', `Bienvenue ! Ce cinéma n'a plus de film. On en tourne un ensemble ?`];
-  if (k >= 0) return ['Lok Ta', [`Belle prise. Il reste ${5 - n} scènes, et le public attend déjà dehors.`, 'Un bon film, c\'est comme une langue : une scène après l\'autre.', 'Dans ma jeunesse, on tournait la nuit. Il faisait moins chaud.'][n % 3]];
-  if (E.avp[f.u] == null) return ['Lok Ta', 'Tout est tourné. J\'allume l\'enseigne : ce soir, c\'est l\'avant-première !'];
-  return ['Lok Ta', 'Ton film tourne tous les soirs. Dans la boîte, il y avait une adresse… mais ça, c\'est une autre bobine.'];
-}
+function mot(f) { const k = prochaine(f), n = faites(f), L = f.lokta; return !n ? L.debut : k >= 0 ? L.milieu[(n - 1) % L.milieu.length] : E.avp[f.u] == null ? L.avp : L.fin; }
 function accueil(el) {
-  const f = F(), n = etage(), k = prochaine(f), s = f.scenes[k], [qui, quoi] = mot(f), avp = k < 0 && E.avp[f.u] == null;
+  const f = F(), n = etage(), N = f.scenes.length, k = prochaine(f), s = f.scenes[k], avp = k < 0 && E.avp[f.u] == null;
   el.innerHTML = `<div class="facade"><img src="img/facade${n}.webp" width="1080" height="1320" alt="${FACADES[n]}"><div class="lueur"></div></div>
-   <div class="accueil"><div class="guide"><img src="img/guide.webp" width="128" height="164" alt=""><div class="bulle"><b>${qui}</b>${esc(quoi)}</div></div>
-   <button class="suite"><img src="img/${f.img}${k >= 0 ? k + 1 : 6}.webp" alt=""><span class="tx"><small>${esc(f.titre)} · ${k >= 0 ? `scène ${k + 1} sur 5` : avp ? 'avant-première' : 'à l\'affiche'}</small><h3>${esc(k >= 0 ? s.t : avp ? 'Le grand soir' : 'Revoir ton film')}</h3><span class="btn block center">${k >= 0 ? 'Tourner la scène' : avp ? 'Ouvrir les portes' : 'Projeter'}</span></span></button>
-   <div class="jauge">${ic('etoile', 26)}<span>${FACADES[n]}</span><div class="tube"><i style="width:${avance()}%"></i></div><b>${prestige()}${PALIERS[n + 1] ? ` / ${PALIERS[n + 1]}` : ''}</b></div><p class="small muted" style="margin:2px 0 0">Le prestige agrandit ton cinéma : tourne des scènes, décore ta salle.</p></div>`;
+   <div class="accueil">${bulle(debut() ? 'Lok Ta, le projectionniste' : 'Lok Ta', esc(mot(f)))}
+   <button class="suite"><img src="img/${f.img}${k >= 0 ? k + 1 : N + 1}.webp" alt=""><span class="tx"><small>${esc(f.titre)} · ${k >= 0 ? `scène ${k + 1} sur ${N}` : avp ? 'avant-première' : 'à l\'affiche'}</small><h3>${esc(k >= 0 ? s.t : avp ? 'Le grand soir' : 'Revoir ton film')}</h3><span class="btn block center">${k >= 0 ? 'Tourner la scène' : avp ? 'Ouvrir les portes' : 'Projeter'}</span></span></button>
+   ${f.avance && !faites(f) ? `<p class="small muted" style="margin-top:12px">${esc(f.avance)}</p>` : ''}
+   ${debut() ? '' : `<div class="jauge">${ic('etoile', 26)}<span>${FACADES[n]}</span><div class="tube"><i style="width:${avance()}%"></i></div><b>${prestige()}${PALIERS[n + 1] ? ` / ${PALIERS[n + 1]}` : ''}</b></div><p class="small muted" style="margin:2px 0 0">Le prestige agrandit ton cinéma : tourne des scènes${n >= 2 ? ', décore ta salle' : ''}.</p>`}</div>`;
   $('.suite', el).onclick = () => { sfx('tap'); k >= 0 ? scene(f, k) : avp ? avantPremiere(f) : projeter(f); };
 }
 async function grandit() {                                         // la façade change quand le prestige passe un palier
   const n = etage(); if (n <= E.etage) return false; const a = E.etage; E.etage = n; sauver(); await sleep(500);
   const P = plein(`<div class="facade" style="aspect-ratio:1080/1320"><img data-a src="img/facade${a}.webp" alt=""><img data-b src="img/facade${n}.webp" alt="${FACADES[n]}" style="position:absolute;inset:0;opacity:0"></div><div class="center" style="padding:0 18px 20px;margin-top:-70px;position:relative"><p style="color:var(--or-vif);font-weight:700;margin:0">Ton cinéma s'agrandit</p><h2 style="font-size:2.300rem;margin-bottom:14px">${FACADES[n]}</h2><button class="btn block">Admirer</button></div>`);
-  setTimeout(() => { const b = $('[data-b]', P.in); b.style.transition = 'opacity 1.6s'; b.style.opacity = 1; sfx('build'); setTimeout(() => { confettis(120); sfx('epic'); }, 1200); }, 900);
+  setTimeout(() => { const b = $('[data-b]', P.in); if (!b) return; b.style.transition = 'opacity 1.6s'; b.style.opacity = 1; sfx('build'); setTimeout(() => { confettis(120); sfx('epic'); }, 1200); }, 900);
   return new Promise(ok => $('.btn', P.in).onclick = () => { P.ferme(); va('cine'); ok(true); });
 }
+async function nouveautes() {                                      // chaque onglet est présenté le jour où il s'ouvre
+  if (!debut() && !E.vu.films) { E.vu.films = 1; sauver(); await annonce({ titre: 'Tes films', img: 'img/affichiste.webp', texte: 'L\'onglet Films garde tes scènes, le lexique et la grammaire. Tu y trouveras aussi l\'affichiste : il apprend à lire et à écrire à ceux qui en ont envie.' }); va('cine'); }
+  if (etage() >= 2 && !E.vu.salle) { E.vu.salle = 1; sauver(); await annonce({ titre: 'Ta salle', img: 'img/f0_4.webp', texte: 'Les riels servent à l\'aménager. La pellicule sert à projeter : chaque séance du soir te rapporte des riels.' }); va('cine'); }
+}
+const retour = async () => { va('cine'); await grandit(); await nouveautes(); };
 
 /* ---------- Films ---------- */
+const biblio = L => { const u = L.map(U), G = u.flatMap(x => fichesDe(D, x)); return `<button class="tuile" data-lex>${ic('ticket', 44)}<b>Lexique</b><small>${u.reduce((s, x) => s + x.lexicon.length, 0)} mots</small></button><button class="tuile" data-gram>${ic('affiche', 44)}<b>Grammaire</b><small>${G.filter(g => E.gram[g.id]).length} fiche${G.filter(g => E.gram[g.id]).length > 1 ? 's' : ''} sur ${G.length}</small></button>`; };
+const brancheBiblio = (el, L) => { $('[data-lex]', el).onclick = () => { sfx('tap'); ouvreLexique(D, L); }; $('[data-gram]', el).onclick = () => { sfx('tap'); ouvreGrammaire(D, L); }; };
 function films(el) {
   const f = F(); el.className = 'page';
-  el.innerHTML = `<h2>À l'affiche</h2><button class="alaffiche" data-f><span class="cadre"><img src="img/${f.affiche}.webp" width="720" height="960" alt=""></span><span><small style="color:var(--or-vif);font-weight:700">${f.code} · ${f.genre}</small><h3 style="font-size:1.7rem;margin:4px 0 8px">${esc(f.titre)}</h3><p class="small">${esc(f.pitch)}</p><span class="btn small" style="display:inline-block">Voir le film</span></span></button>
+  el.innerHTML = `<h2>À l'affiche</h2><button class="alaffiche" data-f="${f.u}"><span class="cadre"><img src="img/${f.affiche}.webp" width="720" height="960" alt=""></span><span><small style="color:var(--or-vif);font-weight:700">${f.code} · ${f.genre}</small><h3 style="font-size:1.7rem;margin:4px 0 8px">${esc(f.titre)}</h3><p class="small">${esc(f.pitch)}</p><span class="btn small" style="display:inline-block">Voir le film</span></span></button>
+   <div class="trio">${biblio(vus())}<button class="tuile" data-aff><span class="km">ក</span><b>Lire et écrire</b><small>Facultatif</small></button></div>
    ${E.erreurs.length ? `<button class="regl" data-bet>${ic('clap', 44)}<span>Le bêtisier<small>${E.erreurs.length} prise${E.erreurs.length > 1 ? 's' : ''} ratée${E.erreurs.length > 1 ? 's' : ''} à refaire</small></span><b style="color:var(--or-vif)">Refaire</b></button>` : ''}
    <h2 style="font-size:1.7rem;margin-top:20px">Le programme</h2><p class="small muted">Vingt-trois films, du premier « bonjour » au niveau A2. Les affiches se dévoilent une à une.</p>
-   <div class="mur">${D.films.map(x => { const c = x.u.toUpperCase().replace('-0', '-'); return x.titre ? `<button class="cadre" data-f style="border:0"><img src="img/${x.affiche}.webp" alt="${esc(x.titre)}"></button>` : `<div class="vide">?<small>${c}</small></div>`; }).join('')}</div>`;
-  $$('[data-f]', el).forEach(b => b.onclick = () => { sfx('tap'); film(f); }); $('[data-bet]', el)?.addEventListener('click', () => betisier());
+   <div class="mur">${D.films.map(x => { const c = x.u.toUpperCase().replace('-0', '-'); return x.titre ? `<button class="cadre" data-f="${x.u}" style="border:0"><img src="img/${x.affiche}.webp" alt="${esc(x.titre)}"></button>` : `<div class="vide">?<small>${c}</small></div>`; }).join('')}</div>`;
+  $$('[data-f]', el).forEach(b => b.onclick = () => { sfx('tap'); film(D.films.find(x => x.u === b.dataset.f)); }); $('[data-bet]', el)?.addEventListener('click', () => betisier()); brancheBiblio(el, vus()); $('[data-aff]', el).onclick = () => { sfx('tap'); affichiste(); };
 }
 function film(f) {
-  const P = plein(), u = U(f);
-  const dess = () => { const k = prochaine(f), fini = E.avp[f.u] != null; P.in.innerHTML = `<div class="regie"><button class="x" aria-label="Retour">✕</button><b>${f.code} · ${f.genre}</b></div><div style="padding:0 14px 20px"><div class="alaffiche" style="margin-bottom:8px"><span class="cadre"><img src="img/${f.affiche}.webp" alt=""></span><span><h2 style="font-size:2rem">${esc(f.titre)}</h2><p class="small" style="margin-top:8px">${esc(f.pitch)}</p></span></div>
+  const P = plein(), N = f.scenes.length, k = prochaine(f), fini = E.avp[f.u] != null;
+  P.in.innerHTML = `<div class="regie"><button class="x" aria-label="Retour">✕</button><b>${f.code} · ${f.genre}</b></div><div style="padding:0 14px 20px"><div class="alaffiche" style="margin-bottom:12px"><span class="cadre"><img src="img/${f.affiche}.webp" alt=""></span><span><h2 style="font-size:2rem">${esc(f.titre)}</h2><p class="small" style="margin-top:8px">${esc(f.pitch)}</p></span></div>${f.avance ? `<p class="small muted">${esc(f.avance)}</p>` : ''}
+    <div class="duo">${biblio([f])}</div>
     <div class="plans">${f.scenes.map((s, i) => { const n = note(f, s), o = n || i === k; return `<button class="plan ${o ? '' : 'ferme'} ${i === k ? 'la' : ''}" data-s="${i}" ${o ? '' : 'disabled'}><img class="vig" src="img/${f.img}${i + 1}.webp" alt=""><span><small class="muted">Scène ${i + 1}</small><h3>${o ? esc(s.t) : '???'}</h3>${o ? `<small>${esc(s.sert)}</small><br>` : ''}${n ? et(n) : ''}</span></button>`; }).join('')}
-    <button class="plan ${prete(f) ? '' : 'ferme'} ${prete(f) && !fini ? 'la' : ''}" data-avp ${prete(f) ? '' : 'disabled'}><img class="vig" src="img/facade3.webp" alt=""><span><small class="muted">Dix questions nouvelles</small><h3>L'avant-première</h3><small>${fini ? `${E.avp[f.u]} spectateurs conquis sur 15` : 'Garde le public éveillé jusqu\'au bout.'}</small></span></button></div>
-    <div class="duo"><button class="btn ghost small" data-script>Script</button><button class="btn ghost small" data-lex>Lexique</button></div>${fini ? '<button class="btn block" data-proj style="margin-top:14px">Projeter le film</button>' : ''}</div>`;
-    $('.x', P.in).onclick = () => P.ferme(); $$('[data-s]', P.in).forEach(b => b.onclick = () => { P.ferme(); scene(f, +b.dataset.s); }); $('[data-avp]', P.in).onclick = () => { P.ferme(); avantPremiere(f); }; $('[data-proj]', P.in)?.addEventListener('click', () => projeter(f));
-    $('[data-script]', P.in).onclick = () => liste('Script', 'Les points de grammaire du film.', D.grammar.points.filter(g => g.unit === f.u).map(g => gramCardHTML(g, { translit: E.opts.sousTitres })).join('<div style="height:12px"></div>'));
-    $('[data-lex]', P.in).onclick = () => liste('Lexique', `${u.lexicon.length} mots, avec leur voix.`, u.lexicon.map(([k, fr]) => `<div class="lx"><button class="say sm" data-say="${esc(k)}" aria-label="Écouter">${'<svg width="20" height="20" viewBox="0 0 24 24"><path d="M3 9.500v5h4l5.500 4.500V5L7 9.500z" fill="currentColor"/><path d="M16 9a4.500 4.500 0 0 1 0 6" fill="none" stroke="currentColor" stroke-width="2"/></svg>'}</button><span class="grow">${kmHTML(k, { translit: E.opts.sousTitres })}</span><span class="small muted" style="text-align:right">${esc(fr)}</span></div>`).join('')); };
-  dess();
+    <button class="plan ${prete(f) ? '' : 'ferme'} ${prete(f) && !fini ? 'la' : ''}" data-avp ${prete(f) ? '' : 'disabled'}><img class="vig" src="img/facade3.webp" alt=""><span><small class="muted">Dix questions nouvelles</small><h3>L'avant-première</h3><small>${fini ? `${E.avp[f.u]} spectateurs conquis sur 15` : 'Garde le public éveillé jusqu\'au bout.'}</small></span></button></div>${fini ? '<button class="btn block" data-proj style="margin-top:14px">Projeter le film</button>' : ''}</div>`;
+  $('.x', P.in).onclick = () => P.ferme(); $$('[data-s]', P.in).forEach(b => b.onclick = () => { P.ferme(); scene(f, +b.dataset.s); }); $('[data-avp]', P.in).onclick = () => { P.ferme(); avantPremiere(f); }; $('[data-proj]', P.in)?.addEventListener('click', () => projeter(f)); brancheBiblio(P.in, [f]);
 }
-function liste(t, s, h) { const P = plein(`<div class="regie"><button class="x" aria-label="Retour">✕</button><h2 style="font-size:1.7rem">${t}</h2></div><div style="padding:0 14px 30px"><p class="muted small">${s}</p>${h}</div>`); setScene('study'); wireSay(P.in); $('.x', P.in).onclick = () => { P.ferme(); setScene('menu'); }; }
 function betisier() {
-  const L = E.erreurs.slice(0, 10).map(id => { for (const f of D.films.filter(x => x.titre)) for (const s of f.scenes) { const q = U(f).quests.find(q => q.id === s.q), it = itemsDe(D, U(f), q, s).find(x => x.id === id); if (it) return it; } return null; }).filter(Boolean);
+  const L = E.erreurs.slice(0, 10).map(id => { for (const f of FILMS()) for (const s of f.scenes) { const q = U(f).quests.find(q => q.id === s.q), it = itemsDe(D, U(f), q, s).find(x => x.id === id); if (it) return it; } return null; }).filter(Boolean);
   if (!L.length) { E.erreurs = []; sauver(); return va('films'); }
   questions({ items: shuffle(L), quitter: 'Les prises déjà refaites resteront effacées.', annule: () => va('films'), fin: ({ rates, juste }) => { const r = new Set(rates.map(x => x.id)); E.erreurs = E.erreurs.filter(id => r.has(id) || !L.some(x => x.id === id)); E.pel += juste; sauver(); sfx('win'); toast(`${juste} prise${juste > 1 ? 's' : ''} rattrapée${juste > 1 ? 's' : ''}. +${juste} m de pellicule.`); va('films'); } });
 }
 
-/* ---------- Une scène ---------- */
+/* ---------- Une scène : la répétition (les mots, la règle), puis le tournage ---------- */
 function scene(f, i) {
-  const s = f.scenes[i], u = U(f), q = u.quests.find(q => q.id === s.q), P = plein(`<div class="ouv"><img src="img/${f.img}${i + 1}.webp" alt=""><button class="x" style="position:absolute;z-index:3;left:12px;top:calc(10px + var(--haut))" aria-label="Retour">✕</button></div><div class="ouvt"><p style="color:var(--or-vif);font-weight:700;margin:0">${esc(f.titre)} · scène ${i + 1}</p><h2>${esc(s.t)}</h2><p style="font-size:1.12rem;margin-top:10px">${esc(s.r)}</p><div class="but">${ic('clap', 26)}${esc(s.sert)}</div><button class="btn rouge block" data-go>Moteur !</button></div>`);
-  setScene('film'); prefetchAudio(q.items.flatMap(x => [x.say, x.line, isKm(x.a || '') && x.a].filter(v => typeof v === 'string')));
+  const s = f.scenes[i], u = U(f), q = u.quests.find(q => q.id === s.q), deja = !!note(f, s), g = fichesDe(D, u, s.q).length, libre = deja || Object.keys(E.avp).length > 0;   // après le premier film, on peut tourner sans répéter
+  const P = plein(`<div class="ouv"><img src="img/${f.img}${i + 1}.webp" alt=""><button class="x" style="position:absolute;z-index:3;left:12px;top:calc(10px + var(--haut))" aria-label="Retour">✕</button></div><div class="ouvt"><p style="color:var(--or-vif);font-weight:700;margin:0">${esc(f.titre)} · scène ${i + 1}</p><h2>${esc(s.t)}</h2><p style="font-size:1.12rem;margin-top:10px">${esc(s.r)}</p><div class="but">${ic('clap', 26)}${esc(s.sert)}</div>
+    <ol class="deroule"><li><b>Répéter</b>${motsDe(u, s.q).length} mots${g ? `, ${g > 1 ? g + ' règles' : 'une règle'}` : ''}</li><li><b>Tourner</b>${q.items.length + g} questions</li>${s.action ? '<li><b>Jouer</b>la scène d\'action</li>' : ''}</ol>
+    <button class="btn block" data-rep>${deja ? 'Répéter encore' : 'Répéter la scène'}</button>${libre ? '<button class="btn rouge block" data-go style="margin-top:14px">Tourner tout de suite</button>' : ''}</div>`);
+  setScene('film'); prefetchAudio([...motsDe(u, s.q).map(x => x[0]), ...q.items.flatMap(x => [x.say, x.line, isKm(x.a || '') && x.a]).filter(v => typeof v === 'string')]);
+  const tourne = connues => questions({ items: itemsDe(D, u, q, s, connues), reprise: true, annule: () => va(onglet), fin: async r => { if (s.action === 'tuktuk') await action(); if (s.action === 'amorce') await amorce(f.img + (i + 1)); bilan(f, i, r); } });
   $('.x', P.in).onclick = () => { P.ferme(); va(onglet); };
-  $('[data-go]', P.in).onclick = () => { sfx('reelc'); P.ferme(); questions({ items: itemsDe(D, u, q, s), reprise: true, annule: () => va(onglet), fin: async r => { let ratees = 0; if (s.action === 'tuktuk') ratees = await action(); bilan(f, i, r, ratees); } }); };
+  $('[data-rep]', P.in).onclick = async () => { sfx('tap'); P.ferme(); const c = await repeter(D, f, s, u); c ? tourne(c) : va(onglet); };
+  $('[data-go]', P.in)?.addEventListener('click', () => { sfx('reelc'); P.ferme(); fichesDe(D, u, s.q).forEach(g => E.gram[g.id] = 1); sauver(); tourne(); });
 }
-function bilan(f, i, { juste, total, rates }, ratees) {
-  const s = f.scenes[i], k = cle(f, s), p = juste / total, e = p >= .9 ? 3 : p >= .7 ? 2 : 1, neuf = !E.scenes[k], c = neuf ? 1 : .4, ri = Math.round((e * 6000 + juste * 500) * c / 500) * 500, pe = Math.round((e * 8 + juste) * c);
+function bilan(f, i, { juste, total, rates }) {
+  const s = f.scenes[i], k = cle(f, s), p = juste / total, e = p >= .9 ? 3 : p >= .7 ? 2 : 1, neuf = !E.scenes[k], c = neuf ? 1 : .4, ri = Math.round((e * 6000 + juste * 500) * c / 500) * 500, pe = Math.round((e * 8 + juste) * c), une = debut();
   E.scenes[k] = { e: Math.max(e, E.scenes[k]?.e || 0), n: (E.scenes[k]?.n || 0) + 1 }; E.riels += ri; E.pel += pe; rates.forEach(x => { if (x.id && !E.erreurs.includes(x.id)) E.erreurs.push(x.id); }); sauver();
-  const P = plein(`<div class="ouv"><img src="img/${f.img}${i + 1}.webp" alt="" style="filter:saturate(1.1)"></div><div class="ouvt center" style="margin-top:-110px">${grosses(e)}<h2>${neuf ? 'Scène dans la boîte !' : 'Scène retournée !'}</h2><p class="muted">${juste} bonnes prises du premier coup sur ${total}.</p><div class="gains"><div>${ic('riel', 52)}+${riel(ri)}</div><div>${ic('bobine', 52)}+${pe} m</div><div>${ic('clap', 52)}${rates.length} au bêtisier</div></div><button class="btn block">Continuer</button></div>`);
+  const P = plein(`<div class="ouv"><img src="img/${f.img}${i + 1}.webp" alt="" style="filter:saturate(1.1)"></div><div class="ouvt center" style="margin-top:-110px">${grosses(e)}<h2>${neuf ? 'Scène dans la boîte !' : 'Scène retournée !'}</h2><p class="muted">${juste} bonnes prises du premier coup sur ${total}.</p><div class="gains"><div>${ic('riel', 52)}+${riel(ri)}</div><div>${ic('bobine', 52)}+${pe} m</div><div>${ic('clap', 52)}${rates.length} au bêtisier</div></div>${une ? '<p class="small muted">Garde les riels et la pellicule : ils serviront dès que ton cinéma aura ses murs. Le bêtisier range les prises à refaire.</p>' : ''}<button class="btn block">Continuer</button></div>`);
   sfx(e === 3 ? 'epic' : 'win'); if (e > 1) confettis(e === 3 ? 90 : 45);
-  $('.btn', P.in).onclick = async () => { P.ferme(); va('cine'); await grandit(); };
+  $('.btn', P.in).onclick = () => { P.ferme(); retour(); };
 }
 // La scène d'action : trois ordres à donner au chauffeur, joués à l'écran, justes ou faux
 async function action() {
-  const j = await json('data/plateau.json'), P = plein(`<div class="regie"><b class="grow">Scène d'action</b><span class="puce" data-pr></span></div><div class="scenea" data-sc></div><div class="corps" style="padding-top:14px"></div>`), pl = new Plateau($('[data-sc]', P.in), j), C = $('.corps', P.in); let ratees = 0; setScene('scene');
+  const j = await json('data/plateau.json'), P = plein(`<div class="regie"><b class="grow">Scène d'action</b><span class="puce" data-pr></span></div><div class="scenea" data-sc></div><div class="corps" style="padding-top:14px"></div>`), pl = new Plateau($('[data-sc]', P.in), j), C = $('.corps', P.in); setScene('scene');
   for (let n = 0; n < PLANS.length; n++) {
     const p = PLANS[n]; let ok = false, prise = 1; const ferm = new Set();
     while (!ok) {
       pl.place(...p.de); $('[data-pr]', P.in).innerHTML = `${ic('clap', 28)}Plan ${n + 1}, prise ${prise}`;
-      C.innerHTML = `<p class="prompt" style="margin-top:0">Le scénario dit : <b>« ${esc(p.fr)} »</b></p><div class="opts">${shuffle(p.o).map(([km, id]) => `<button class="opt" data-id="${id}" ${ferm.has(id) ? 'disabled style="opacity:.3"' : ''}>${kmHTML(km, { translit: E.opts.sousTitres })}</button>`).join('')}</div>`;
+      C.innerHTML = `<p class="prompt" style="margin-top:0">Le scénario dit : <b>« ${esc(p.fr)} »</b></p><div class="opts">${shuffle(p.o).map(([km, id]) => `<button class="opt" data-id="${id}" ${ferm.has(id) ? 'disabled style="opacity:.3"' : ''}>${kmHTML(km, { translit: prononce() })}</button>`).join('')}</div>`;
       const id = await new Promise(r => $$('.opt', C).forEach(b => b.onclick = () => r(b.dataset.id))); ok = id === p.a; const b = $(`[data-id="${id}"]`, C); $$('.opt', C).forEach(x => x.disabled = true); b.classList.add(ok ? 'ok' : 'ko'); speak(p.o.find(x => x[1] === id)[0], { voice: 'm' }); sfx('whoosh');
       const m = p.mal[id]; await pl.roule(ok ? p.va : m[0], ok ? 1700 : 2000); if (!ok && m[2]) { pl.coule(); sfx('splash'); } else sfx(ok ? 'ok' : 'horn');
-      if (!ok) { ratees++; prise++; ferm.add(id); }
+      if (!ok) { prise++; ferm.add(id); }
       C.insertAdjacentHTML('beforeend', `<div class="pied ${ok ? 'ok' : 'ko'}"><h3>${ok ? '<img class="clap" src="img/ic_clap.webp" alt="">Coupez ! Elle est bonne.' : '✕ Coupez !'}</h3>${ok ? '' : `<p>${esc(m[1])}</p>`}<button class="btn block">${ok ? n < 2 ? 'Plan suivant' : 'Voir la scène' : 'Refaire la prise'}</button></div>`);
       await new Promise(r => $('.pied .btn', C).onclick = r); pl.sec();
     }
   }
   $('[data-sc]', P.in).classList.add('bandes'); C.innerHTML = '<p class="center muted">Silence dans la salle…</p>'; $('[data-pr]', P.in).innerHTML = 'Projection'; pl.place(...PLANS[0].de); await sleep(500);
   for (const p of PLANS) { const km = p.o.find(x => x[1] === p.a)[0]; pl.titre(km, { droit: 'Tout droit !', droite: 'À droite !', marche: 'Arrête-toi en face du marché !' }[p.a]); speak(km, { voice: 'm' }); await pl.roule(p.va, 2100); await sleep(500); }
-  await sleep(500); P.ferme(); return ratees;
+  await sleep(500); P.ferme();
 }
 
 /* ---------- L'avant-première ---------- */
 async function avantPremiere(f) {
-  const u = U(f), j = await salleJSON(), L = f.scenes.flatMap(s => shuffle(u.quests.find(q => q.id === s.q).exam.filter(x => ['c', 'l', 'dlg', 'g', 'e', 'o'].includes(x.t))).slice(0, 2).map(x => preparer(x, u, s)));
-  const P0 = plein(`<div class="ouv"><img src="img/facade${etage()}.webp" alt="" style="aspect-ratio:16/13"></div><div class="ouvt"><p style="color:var(--or-vif);font-weight:700;margin:0">${esc(f.titre)}</p><h2>L'avant-première</h2><p style="font-size:1.12rem;margin-top:10px">Quinze spectateurs, dix questions nouvelles. À chaque erreur, deux d'entre eux s'endorment. Une bonne série en réveille un.</p><div class="but">${ic('ticket', 26)}Garde au moins 8 spectateurs éveillés.</div><button class="btn rouge block" data-go>Éteindre les lumières</button></div>`);
-  setScene('film'); await new Promise(r => $('[data-go]', P0.in).onclick = r); P0.ferme();
+  const u = U(f), j = await salleJSON(), n10 = Math.ceil(10 / f.scenes.length), L = shuffle(f.scenes.flatMap(s => shuffle(u.quests.find(q => q.id === s.q).exam.filter(x => ['c', 'l', 'dlg', 'g', 'e', 'o'].includes(x.t))).slice(0, n10).map(x => preparer(x, u, s)))).slice(0, 10);
+  const P0 = plein(`<div class="ouv"><img src="img/facade${Math.max(2, etage())}.webp" alt="" style="aspect-ratio:16/13"></div><div class="ouvt"><p style="color:var(--or-vif);font-weight:700;margin:0">${esc(f.titre)}</p><h2>L'avant-première</h2><p style="font-size:1.12rem;margin-top:10px">Quinze spectateurs, dix questions nouvelles. À chaque erreur, deux d'entre eux s'endorment. Une bonne série en réveille un.</p><div class="but">${ic('ticket', 26)}Garde au moins 8 spectateurs éveillés.</div><p class="small muted">Avant d'entrer, tu peux revoir les mots et les règles du film.</p><div class="duo" style="margin-bottom:14px">${biblio([f])}</div><button class="btn rouge block" data-go>Éteindre les lumières</button><button class="lien" data-x>Pas ce soir</button></div>`);
+  setScene('film'); brancheBiblio(P0.in, [f]); const oui = await new Promise(r => { $('[data-go]', P0.in).onclick = () => r(1); $('[data-x]', P0.in).onclick = () => r(0); }); P0.ferme(); if (!oui) return va(onglet);
   let S, serie = 0; const et_ = Array.from({ length: 15 }, (_, i) => [(i * 5 + 3) % 8, 'calme']);
-  questions({ items: shuffle(L), haut: '<div class="salle" style="margin:0" data-av></div><p class="center small" style="margin:6px 0 0"><b data-n style="color:var(--or-vif)">15</b> spectateurs éveillés</p>', quitter: 'L\'avant-première sera annulée. Tu pourras la relancer quand tu veux.', annule: () => va(onglet),
+  questions({ items: L, haut: '<div class="salle" style="margin:0" data-av></div><p class="center small" style="margin:6px 0 0"><b data-n style="color:var(--or-vif)">15</b> spectateurs éveillés</p>', quitter: 'L\'avant-première sera annulée. Tu pourras la relancer quand tu veux.', annule: () => va(onglet),
     surReponse(ok, P) { const ev = shuffle(et_.map((_, i) => i).filter(i => et_[i][1] !== 'dort')), dor = shuffle(et_.map((_, i) => i).filter(i => et_[i][1] === 'dort')); if (ok) { serie++; ev.forEach((i, k) => et_[i][1] = k < 5 ? 'joie' : 'calme'); if (serie % 3 === 0 && dor.length) et_[dor[0]][1] = 'joie'; } else { serie = 0; ev.forEach(i => et_[i][1] = 'calme'); ev.slice(0, 2).forEach(i => et_[i][1] = 'dort'); } S.public(et_); $('[data-n]', P.in).textContent = et_.filter(e => e[1] !== 'dort').length; },
     fin({ juste }) {
       const n = et_.filter(e => e[1] !== 'dort').length, ok = n >= 8, neuf = E.avp[f.u] == null, g = ok ? n * 2500 * (neuf ? 2 : 1) : 0;
       if (ok) { E.avp[f.u] = Math.max(n, E.avp[f.u] || 0); E.riels += g; E.pel += neuf ? 60 : 10; sauver(); }
-      const P = plein(ok ? `<div class="ouv"><img src="img/${f.img}6.webp" alt=""></div><div class="ouvt"><p style="color:var(--or-vif);font-weight:700;margin:0">${n} spectateurs conquis sur 15</p><h2>${esc(f.fin.t)}</h2><p style="font-size:1.12rem;margin-top:10px">${esc(f.fin.r)}</p><div class="gains" style="grid-template-columns:1fr 1fr"><div>${ic('riel', 52)}+${riel(g)}</div><div>${ic('bobine', 52)}+${neuf ? 60 : 10} m</div></div><button class="btn block" data-p>Projeter ton film</button></div>` : `<div class="ouvt center" style="margin:auto 0"><h2>Le public dort…</h2><p>${n} spectateurs encore éveillés, ${juste} bonnes réponses sur 10. On retourne au montage : rien n'est perdu.</p><button class="btn block" data-r>Rejouer l'avant-première</button><button class="btn ghost block" data-q style="margin-top:12px">Revoir mes scènes</button></div>`);
+      const P = plein(ok ? `<div class="ouv"><img src="img/${f.img}${f.scenes.length + 1}.webp" alt=""></div><div class="ouvt"><p style="color:var(--or-vif);font-weight:700;margin:0">${n} spectateurs conquis sur 15</p><h2>${esc(f.fin.t)}</h2><p style="font-size:1.12rem;margin-top:10px">${esc(f.fin.r)}</p><div class="gains" style="grid-template-columns:1fr 1fr"><div>${ic('riel', 52)}+${riel(g)}</div><div>${ic('bobine', 52)}+${neuf ? 60 : 10} m</div></div><button class="btn block" data-p>Projeter ton film</button></div>` : `<div class="ouvt center" style="margin:auto 0"><h2>Le public dort…</h2><p>${n} spectateurs encore éveillés, ${juste} bonnes réponses sur 10. On retourne au montage : rien n'est perdu.</p><button class="btn block" data-r>Rejouer l'avant-première</button><button class="btn ghost block" data-q style="margin-top:12px">Revoir mes scènes</button></div>`);
       sfx(ok ? 'cheer' : 'ko'); if (ok) confettis(90);
-      $('[data-p]', P.in)?.addEventListener('click', async () => { P.ferme(); await projeter(f); va('cine'); await grandit(); }); $('[data-r]', P.in)?.addEventListener('click', () => { P.ferme(); avantPremiere(f); }); $('[data-q]', P.in)?.addEventListener('click', () => { P.ferme(); va('films'); film(f); });
+      $('[data-p]', P.in)?.addEventListener('click', async () => { P.ferme(); await projeter(f); await retour(); }); $('[data-r]', P.in)?.addEventListener('click', () => { P.ferme(); avantPremiere(f); }); $('[data-q]', P.in)?.addEventListener('click', () => { P.ferme(); va('films'); film(f); });
     } });
   const box = $('[data-av]'); S = new Salle(box, j, { x: 150, y: 215, w: 900, h: 560 }); S.sieges(); S.public(et_); S.objets();
 }
@@ -130,25 +143,36 @@ async function avantPremiere(f) {
 /* ---------- Options ---------- */
 function options(el) {
   el.className = 'page'; const o = E.opts, sw = (k, t, s) => `<button class="regl" role="switch" aria-checked="${!!o[k]}" data-sw="${k}"><span>${t}<small>${s}</small></span><i class="int"></i></button>`;
-  el.innerHTML = `<h2>Options</h2>${sw('sousTitres', 'Sous-titres', 'La prononciation sous le khmer. Les réponses au clavier deviennent des choix.')}${sw('musique', 'Musique', 'Dans les menus seulement, jamais pendant une scène.')}${sw('bruits', 'Bruitages', 'Clap, pièces, public.')}
-   <button class="regl" data-code>${ic('ticket', 44)}<span>Code de sauvegarde<small>Pour garder ta partie ou changer de téléphone.</small></span></button><button class="regl" data-gal>${ic('affiche', 44)}<span>Visite de l'atelier<small>Les cinq cinémas, pour juger le dessin. Disparaîtra du jeu final.</small></span></button><button class="regl" data-raz>${ic('projo', 44)}<span>Recommencer<small>Efface la partie de cet appareil.</small></span></button>
+  el.innerHTML = `<h2>Options</h2><button class="regl" data-ver><b class="sig">${sigle(o.version)}</b><span>${VERSIONS[o.version].nom}<small>${VERSIONS[o.version].but}</small></span><b style="color:var(--or-vif)">Changer</b></button><button class="regl" data-aff><span class="km" style="font-size:1.7rem;width:44px;text-align:center;flex:none">ក</span><span>L'atelier de l'affichiste<small>Lire et écrire, facultatif. ${lettresVues()}.</small></span></button>${sw('musique', 'Musique', 'Dans les menus seulement, jamais pendant une scène.')}${sw('bruits', 'Bruitages', 'Clap, pièces, public.')}
+   <button class="regl" data-code>${ic('ticket', 44)}<span>Code de sauvegarde<small>Pour garder ta partie ou changer de téléphone.</small></span></button><button class="regl" data-gal>${ic('affiche', 44)}<span>Visite de l'atelier<small>Les cinq cinémas, pour juger le dessin. Disparaîtra du jeu final.</small></span></button><button class="regl" data-nouv>${ic('affiche', 44)}<span>Nouveautés<small>Version ${VERSION}.</small></span></button><button class="regl" data-raz>${ic('projo', 44)}<span>Recommencer<small>Efface la partie de cet appareil.</small></span></button>
    <p class="small muted" style="margin-top:18px">Ciné Khmer ${VERSION}, version d'essai. Voix : Microsoft Edge et enregistrements d'Azeroth Khmer. Images 3D originales. Polices Kantumruy Pro, Battambang et Calistoga (SIL OFL).</p>`;
   $$('[data-sw]', el).forEach(b => b.onclick = () => { const k = b.dataset.sw; o[k] = !o[k]; sauver(); sons(); sfx('tap'); options(el); });
+  $('[data-ver]', el).onclick = async () => { await choisir(); va('opt'); }; $('[data-aff]', el).onclick = () => affichiste();
   $('[data-gal]', el).onclick = () => { const P = plein(`<div class="regie"><button class="x" aria-label="Retour">✕</button><h2 style="font-size:1.7rem">Les cinq cinémas</h2></div>${[1, 2, 3, 4, 5].map(n => `<figure style="margin:0 0 18px"><img src="img/facade${n}.webp" width="1080" height="1320" alt=""><figcaption style="padding:8px 16px;font:400 1.42rem Calistoga">${n}. ${FACADES[n]}</figcaption></figure>`).join('')}`); $('.x', P.in).onclick = () => P.ferme(); };
-  $('[data-raz]', el).onclick = async () => { if (await modal('<h2>Tout effacer ?</h2><p>Tes scènes, tes riels et ta salle seront remis à zéro.</p>', [{ t: 'Garder', c: 'ghost' }, { t: 'Effacer', c: 'rouge' }]) === 1) { recommencer(); va('cine'); } };
-  $('[data-code]', el).onclick = async () => { const c = (await encodeHearth(E)).replace(/^FOYER1/, 'CINE1'), P = plein(`<div class="regie"><button class="x" aria-label="Retour">✕</button><h2 style="font-size:1.7rem">Code de sauvegarde</h2></div><div style="padding:0 16px"><p>Ton code :</p><textarea readonly data-c>${c}</textarea><button class="btn block" data-cp style="margin:12px 0 26px">Copier mon code</button><p>Reprendre une partie :</p><textarea data-in placeholder="Colle un code ici"></textarea><button class="btn ghost block" data-ok style="margin-top:12px">Restaurer</button></div>`);
-    $('.x', P.in).onclick = () => P.ferme(); $('[data-cp]', P.in).onclick = async () => { try { await navigator.clipboard.writeText(c); toast('Code copié. Garde-le dans tes notes.'); } catch { $('[data-c]', P.in).select(); toast('Sélectionné : copie-le.'); } };
-    $('[data-ok]', P.in).onclick = async () => { try { remplacer(await decodeHearth($('[data-in]', P.in).value.trim().replace(/^CINE1/, 'FOYER1'))); P.ferme(); va('cine'); toast('Ta partie est revenue.'); } catch { toast('Ce code n\'est pas une partie de Ciné Khmer, ou il est incomplet.'); } }; };
+  $('[data-raz]', el).onclick = async () => { if (await modal('<h2>Tout effacer ?</h2><p>Tes scènes, tes riels et ta salle seront remis à zéro.</p>', [{ t: 'Garder', c: 'ghost' }, { t: 'Effacer', c: 'rouge' }]) === 1) { recommencer(); demarre(); } };
+  $('[data-code]', el).onclick = () => codes(true);
+  $('[data-nouv]', el).onclick = async () => { const L = await json('data/nouveautes.json'), P = plein(`<div class="regie"><button class="x" aria-label="Retour">✕</button><h2 style="font-size:1.7rem">Nouveautés</h2></div><div class="nouv" style="padding:0 16px 30px">${L.map(x => `<h3>${x.v}</h3><p class="small muted">${x.d}</p><ul>${x.l.map(t => `<li>${esc(t)}</li>`).join('')}</ul>`).join('')}</div>`); $('.x', P.in).onclick = () => P.ferme(); };
+}
+// Code de sauvegarde : donner le sien, ou en reprendre un. Rend vrai si une partie est revenue.
+async function codes(mien) {
+  const c = mien ? (await encodeHearth(E)).replace(/^FOYER1/, 'CINE1') : '', P = plein(`<div class="regie"><button class="x" aria-label="Retour">✕</button><h2 style="font-size:1.7rem">Code de sauvegarde</h2></div><div style="padding:0 16px">${mien ? `<p>Ton code :</p><textarea readonly data-c>${c}</textarea><button class="btn block" data-cp style="margin:12px 0 26px">Copier mon code</button>` : ''}<p>Reprendre une partie :</p><textarea data-in placeholder="Colle un code ici"></textarea><button class="btn ghost block" data-ok style="margin-top:12px">Restaurer</button></div>`);
+  return new Promise(ok => {
+    $('.x', P.in).onclick = () => { P.ferme(); ok(false); }; $('[data-cp]', P.in)?.addEventListener('click', async () => { try { await navigator.clipboard.writeText(c); toast('Code copié. Garde-le dans tes notes.'); } catch { $('[data-c]', P.in).select(); toast('Sélectionné : copie-le.'); } });
+    $('[data-ok]', P.in).onclick = async () => { try { remplacer(await decodeHearth($('[data-in]', P.in).value.trim().replace(/^CINE1/, 'FOYER1'))); P.ferme(); applique(); va('cine'); toast('Ta partie est revenue.'); ok(true); } catch { toast('Ce code n\'est pas une partie de Ciné Khmer, ou il est incomplet.'); } };
+  });
 }
 const sons = () => audioSettings({ mode: E.opts.musique ? 'moments' : 'off', sfx: E.opts.bruits ? .8 : 0, music: .5 });
 
 /* ---------- Démarrage ---------- */
+async function demarre() { applique(); sons(); if (!E.vu.accueil) { app.innerHTML = ''; await accueillir({ code: () => codes(false) }); } va('cine'); }
 (async () => {
-  charger();
+  charger(); typographie();
   try {
-    const [f, g, tr, rp] = await Promise.all(['data/films.json', 'data/grammar.json', 'data/translit.json', 'data/repeat.json'].map(json)); D.films = f; D.grammar = g; setTranslit(tr); setRepeat(rp);
-    await Promise.all(D.films.filter(x => x.titre).map(async x => { D.unites[x.u] = await json(`data/units/${x.u}.json`); }));
+    const [f, g, tr, rp, sc] = await Promise.all(['data/films.json', 'data/grammar.json', 'data/translit.json', 'data/repeat.json', 'data/script.json'].map(json)); D.films = f; D.grammar = g; setTranslit(tr); setRepeat(rp); setScript(sc);
+    // les phrases françaises qui parlent d'Azeroth sont adaptées au film, sans toucher au khmer
+    const adapte = (x, L = []) => JSON.parse(L.reduce((t, [a, b]) => t.replaceAll(a, b), JSON.stringify(x)));
+    await Promise.all(FILMS().map(async x => { D.unites[x.u] = adapte(await json(`data/units/${x.u}.json`), x.adapte); })); D.grammar.points = D.grammar.points.map(p => { const x = FILMS().find(y => y.u === p.unit && y.adapte); return x ? adapte(p, x.adapte) : p; });
   } catch (e) { app.innerHTML = `<p style="padding:30vh 24px;text-align:center">Le jeu n'a pas pu se charger. Vérifie ta connexion, puis rouvre la page.</p>`; throw e; }
-  loadAudioManifest(); sons(); va('cine'); window.__cine = { E, D, va, scene, action, avantPremiere, projeter, grandit, F };
+  loadAudioManifest(); window.__cine = { get E() { return E; }, D, va, scene, action, amorce, avantPremiere, projeter, grandit, F, film, affichiste, FILMS }; demarre();
   if ('serviceWorker' in navigator && !/^(localhost|127\.)/.test(location.hostname)) navigator.serviceWorker.register('sw.js').catch(() => {});
 })();

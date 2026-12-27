@@ -1,5 +1,7 @@
 // Le plateau de tournage : le quartier du marché en 3D (image calculée) et le tuk-tuk, posé par-dessus dans 24 directions.
 import { $, sleep, esc, isKm, translit } from './core.js';
+import { kmHTML } from './ex.js';
+import { prononce } from './etat.js';
 const R2 = Math.SQRT1_2, EL = Math.PI / 6;
 export const calme = () => matchMedia('(prefers-reduced-motion:reduce)').matches;
 export class Vue {
@@ -24,7 +26,7 @@ export class Plateau extends Vue {
     return new Promise(ok => { const t0 = performance.now(), f = now => { if (t !== this.jeton || !this.el.isConnected) return ok(); const k = Math.min(1, (now - t0) / ms), e = k < .5 ? 2 * k * k : 1 - (2 - 2 * k) ** 2 / 2; let d = e * tot, i = 0; while (i < L.length - 1 && d > L[i]) d -= L[i++]; const u = Math.min(1, d / L[i]), a = pts[i], b = pts[i + 1]; let da = ((b[2] - a[2] + 540) % 360) - 180; this.place(a[0] + (b[0] - a[0]) * u, a[1] + (b[1] - a[1]) * u, a[2] + da * Math.min(1, u * 1.6)); k < 1 ? requestAnimationFrame(f) : ok(); }; requestAnimationFrame(f); });
   }
   gerbe(x, y) { const [px, py] = this.pos(x, y, .2), g = document.createElement('div'); g.className = 'gerbe'; g.style.cssText = `left:${px}px;top:${py}px`; g.innerHTML = Array.from({ length: 34 }, (_, i) => { const a = Math.random() * 6.28, d = 50 + Math.random() * 130; return `<i style="--x:${(Math.cos(a) * d).toFixed(0)}px;--y:${(Math.sin(a) * d * .55 - 70 * Math.random()).toFixed(0)}px;width:${8 + Math.random() * 20 | 0}px;height:${8 + Math.random() * 20 | 0}px;animation-delay:${(Math.random() * .12).toFixed(2)}s"></i>`; }).join(''); this.m.append(g); setTimeout(() => g.remove(), 1200); }
-  titre(km, fr) { $('.st', this.el)?.remove(); if (km) this.el.insertAdjacentHTML('beforeend', `<div class="st"><span class="km">${esc(km)}</span><small>${esc(fr || '')}</small></div>`); }
+  titre(km, fr) { $('.st', this.el)?.remove(); if (km) this.el.insertAdjacentHTML('beforeend', `<div class="st">${kmHTML(km, { translit: prononce() })}<small>${esc(fr || '')}</small></div>`); }
 }
 // Le parcours du tuk-tuk dans le quartier. On roule à droite.
 const G = -.52, D = [-4.9, G, 90], C = [-2.0, G, 90], M0 = [-.5, -2.3, 0], M1 = [-.5, -4.35, 0];
