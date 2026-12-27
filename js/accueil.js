@@ -32,10 +32,10 @@ export async function accueillir({ code }) {
   E.vu.accueil = 1; sauver(); return true;
 }
 async function essai() {
-  const P = plein(`<div class="ouv"><img src="img/f0_4.webp" alt=""></div><div class="ouvt">${bulle('Lok Ta, le projectionniste', 'Assieds-toi. Avant de tourner, une surprise : tu parles déjà khmer. Écoute bien.')}<button class="btn block" data-r="va">Écouter</button><button class="lien" data-r="non">Passer l'essai</button></div>`);
+  const P = plein(`<div class="ouv"><img src="img/f0_4.webp" data-z alt=""></div><div class="ouvt">${bulle('Lok Ta, le projectionniste', 'Assieds-toi. Avant de tourner, une surprise : tu parles déjà khmer. Écoute bien.')}<button class="btn block" data-r="va">Écouter</button><button class="lien" data-r="non">Passer l'essai</button></div>`);
   const r = await attend(P, '[data-r]'); P.ferme(); if (r === 'non') return;
   await new Promise(fin => questions({ items: ESSAI.map(x => ({ ...x })), quitter: 'L\'essai s\'arrête là. Tu passes directement au choix de la version.', annule: fin, fin: async () => {
-    const Q = plein(`<div class="ouv"><img src="img/f0_1.webp" alt=""></div><div class="ouvt center"><h2>Cinq mots, déjà !</h2><p>Ces mots ont fait le voyage de Paris à Phnom Penh. Les autres viendront pareil : par l'oreille, une scène après l'autre.</p><div class="mots5">${CONNUS.map(([k, f]) => `<button data-k="${k}">${f}</button>`).join('')}</div><button class="btn block" data-r="va">Continuer</button></div>`);
+    const Q = plein(`<div class="ouv"><img src="img/f0_1.webp" data-z alt=""></div><div class="ouvt center"><h2>Cinq mots, déjà !</h2><p>Ces mots ont fait le voyage de Paris à Phnom Penh. Les autres viendront pareil : par l'oreille, une scène après l'autre.</p><div class="mots5">${CONNUS.map(([k, f]) => `<button data-k="${k}">${f}</button>`).join('')}</div><button class="btn block" data-r="va">Continuer</button></div>`);
     sfx('win'); confettis(50); $$('[data-k]', Q.in).forEach(b => b.onclick = () => speak(b.dataset.k)); await attend(Q, '[data-r]'); Q.ferme(); fin(); } }));
 }
 // iPhone : l'application posée sur l'écran d'accueil a sa propre mémoire, on l'installe donc avant le premier film

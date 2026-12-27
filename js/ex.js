@@ -329,7 +329,7 @@ const renderers = {
   // Tri en catégories
   s(el, it, ctx, api, head) {
     const items = shuffle(it.items.map((x, i) => ({ w: x[0], c: x[1], i })));
-    el.innerHTML = `<div class="ex">${head}<p class="prompt small muted">Touche un mot, puis sa catégorie.</p><div class="tiles" data-bank>${items.map(x => `<button class="tile" data-i="${x.i}">${kmHTML(x.w, ctx, it)}</button>`).join('')}</div><div class="cats">${it.cats.map((c, k) => `<div class="cat" data-c="${k}"><h4>${esc(c)}</h4><div class="row wrap" data-in></div></div>`).join('')}</div></div>`;
+    el.innerHTML = `<div class="ex">${head}<p class="prompt small muted">Touche un mot, puis sa catégorie.</p><div class="tiles" data-bank>${items.map(x => `<button class="tile" data-i="${x.i}">${kmHTML(x.w, ctx, it)}</button>`).join('')}</div><div class="cats">${it.cats.map((c, k) => `<div class="cat" data-c="${k}"><h4>${ctx.translit ? kmProse(c, true, true) : esc(c)}</h4><div class="row wrap" data-in></div></div>`).join('')}</div></div>`;
     let sel = null, left = items.length, miss = 0;
     $$('[data-i]', el).forEach(b => b.onclick = () => { $$('[data-i]', el).forEach(x => x.classList.remove('sel')); sel = b; b.classList.add('sel'); });
     $$('.cat', el).forEach(c => c.onclick = () => {
@@ -459,11 +459,11 @@ function hlKm(km, marks) {
   }
   return out;
 }
-function gramTok(t) {
-  if (Array.isArray(t)) return `<span class="galt">${t.map(gramTok).join('<span class="gor">ou</span>')}</span>`;
-  if (/^\[.*\]$/.test(t)) return `<span class="gslot">${esc(t.slice(1, -1))}</span>`;
-  if (isKm(t)) return `<button class="gkm" ${hasAudio(t) ? `data-say="${esc(t)}"` : 'disabled'}>${translit(t) && !translit(t).includes('…') ? deuxLignes(esc(t), esc(translit(t))) : `<span class="km">${esc(t)}</span>`}</button>`;
-  return `<span class="gtxt">${esc(t)}</span>`;
+function gramTok(t, tr) {
+  if (Array.isArray(t)) return `<span class="galt">${t.map(x => gramTok(x, tr)).join('<span class="gor">ou</span>')}</span>`;
+  if (/^\[.*\]$/.test(t)) return `<span class="gslot">${tr ? kmProse(t.slice(1, -1), true, true) : esc(t.slice(1, -1))}</span>`;
+  if (isKm(t)) return `<button class="gkm" ${hasAudio(t) ? `data-say="${esc(t)}"` : 'disabled'}>${translit(t) && !translit(t.replace(/…/g, '')).includes('…') ? deuxLignes(esc(t), esc(translit(t))) : `<span class="km">${esc(t)}</span>`}</button>`;
+  return `<span class="gtxt">${tr ? kmProse(t, true, true) : esc(t)}</span>`;
 }
 export function gramCardHTML(g, ctx, theme) {
   const tr = !!ctx?.translit;
@@ -471,7 +471,7 @@ export function gramCardHTML(g, ctx, theme) {
   return `<div class="gcard"><div class="ghead">${icon('w_book', { frame: false, size: 18 })} <span>Point de grammaire</span>${theme ? ` · ${esc(theme)}` : ''}</div>
     <h3 class="gtitle">${kmProse(g.title, false, tr)}</h3>
     <p class="grule">${kmProse(g.rule, false, tr)}</p>
-    ${(g.formulas || []).map(f => `<div class="gform">${f.cap ? `<div class="gcap">${esc(f.cap)}</div>` : ''}<div class="gblocks">${f.b.map(gramTok).join('<span class="gplus">+</span>')}</div></div>`).join('')}
+    ${(g.formulas || []).map(f => `<div class="gform">${f.cap ? `<div class="gcap">${tr ? kmProse(f.cap, true, true) : esc(f.cap)}</div>` : ''}<div class="gblocks">${f.b.map(x => gramTok(x, tr)).join('<span class="gplus">+</span>')}</div></div>`).join('')}
     <div class="gex">${ex}</div>
     ${g.trap ? `<div class="gnote trap"><b>Piège</b> ${kmProse(g.trap, false, tr)}</div>` : ''}
     ${g.tip ? `<div class="gnote tip"><b>Astuce</b> ${kmProse(g.tip, false, tr)}</div>` : ''}</div>`;

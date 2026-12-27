@@ -20,7 +20,7 @@ export function motsDe(u, q) {
 }
 const chiffres = u => Object.fromEntries(u.quests.flatMap(q => q.items).filter(x => x.t === 'p').flatMap(x => x.pairs).filter(p => /^[០-៩]+$/.test(p[0])).map(p => [p[1], p[0]]));
 const arabe = s => [...s].map(d => d.charCodeAt(0) - 0x17E0).join('');
-const ligne = ([km, fr], C = {}) => `<button class="lx" data-mot="${esc(km)}"><span class="hp" aria-hidden="true"><svg width="20" height="20" viewBox="0 0 24 24"><path d="M3 9.500v5h4l5.500 4.500V5L7 9.500z" fill="currentColor"/><path d="M16 9a4.500 4.500 0 0 1 0 6" fill="none" stroke="currentColor" stroke-width="2"/></svg></span><span class="grow">${kmHTML(km, { translit: true })}</span><span class="fr">${C[km] ? `<i class="chif">${arabe(C[km])}<span class="km">${C[km]}</span></i>` : ''}${esc(fr)}</span></button>`;
+const ligne = ([km, fr], C = {}) => `<button class="lx" data-mot="${esc(km)}"><span class="hp" aria-hidden="true"><svg width="20" height="20" viewBox="0 0 24 24"><path d="M3 9.500v5h4l5.500 4.500V5L7 9.500z" fill="currentColor"/><path d="M16 9a4.500 4.500 0 0 1 0 6" fill="none" stroke="currentColor" stroke-width="2"/></svg></span><span class="grow">${kmHTML(km, { translit: true })}</span><span class="fr">${C[km] ? `<i class="chif">${arabe(C[km])}<span class="km">${C[km]}</span></i>` : ''}${prononce() ? kmProse(fr, true, true) : esc(fr)}</span></button>`;
 // La liste de mots, avec les mêmes réglages que dans Azeroth Khmer : cacher la prononciation ou le français pour s'entraîner, toucher un mot pour vérifier
 function lexique(el, mots, C) {
   const o = E.opts; let tr = o.lexTr ?? prononce(), fr = o.lexFr ?? true, jeton = 0;

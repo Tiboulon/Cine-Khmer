@@ -1,6 +1,6 @@
 # Ciné Khmer
 
-Apprendre le khmer en faisant vivre un cinéma de Phnom Penh. Version d'essai : deux films, « Silence, on apprend ! » (A1-0) et « Tuk-tuk en fuite » (A1-4), en VF, VOST ou VO, et l'atelier d'écriture.
+Apprendre le khmer en faisant vivre un cinéma de Phnom Penh. Version d'essai : l'acte 1 complet (niveau A1), onze films et le Festival (DELK A1), en VF, VOST ou VO, et l'atelier d'écriture.
 
 Ce dépôt est assemblé automatiquement : ne rien modifier ici à la main.
 
