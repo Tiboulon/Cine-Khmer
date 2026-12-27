@@ -1,0 +1,1910 @@
+{
+ "id": "a2-01",
+ "code": "A2-01",
+ "title": "Nouvelles vies",
+ "levels": [
+  38,
+  40
+ ],
+ "zone": {
+  "A": "Marais des Chagrins",
+  "H": "Désolace"
+ },
+ "intro": {
+  "A": "Au bord du Marais des Chagrins, des familles venues de Hurlevent et de Lakeshire tentent une nouvelle vie entre les saules noyés. Sous le marais dort le Temple d'Atal'Hakkar, où les trolls Atal'ai appellent leur dieu du sang.",
+  "H": "Dans les terres grises de Désolace, le village de Proie-de-l'Ombre accueille ceux qui ont tout quitté : anciens soldats, pêcheurs, familles taurènes. Au sud, les centaures gardent l'entrée de Maraudon."
+ },
+ "lexicon": [
+  [
+   "ផ្លាស់ប្ដូរ",
+   "changer"
+  ],
+  [
+   "ជីវិតថ្មី",
+   "une nouvelle vie"
+  ],
+  [
+   "ចាកចេញ",
+   "quitter, partir"
+  ],
+  [
+   "ស្រុកស្រែ",
+   "la campagne"
+  ],
+  [
+   "ឈប់ធ្វើការ",
+   "arrêter de travailler"
+  ],
+  [
+   "សម្រេចចិត្ត",
+   "décider"
+  ],
+  [
+   "ខេត្ត",
+   "la province"
+  ],
+  [
+   "ចាប់ផ្ដើម",
+   "commencer"
+  ],
+  [
+   "តាំងពី",
+   "depuis (un point de départ)"
+  ],
+  [
+   "តាំងពីពេលនោះមក",
+   "depuis ce moment-là"
+  ],
+  [
+   "ស្រុកកំណើត",
+   "le pays natal"
+  ],
+  [
+   "នឹកស្រុក",
+   "avoir le mal du pays"
+  ],
+  [
+   "ខែមិនា",
+   "mars"
+  ],
+  [
+   "តាំងលំនៅ",
+   "s'installer"
+  ],
+  [
+   "អ្នកនេសាទ",
+   "pêcheur"
+  ],
+  [
+   "ជាងឈើ",
+   "menuisier"
+  ],
+  [
+   "អតីត",
+   "ancien, ex-"
+  ],
+  [
+   "កើត",
+   "naître"
+  ],
+  [
+   "ធំឡើង",
+   "grandir"
+  ],
+  [
+   "ប្រែទៅជា",
+   "se transformer en, devenir"
+  ],
+  [
+   "ពីមុន",
+   "avant, autrefois"
+  ],
+  [
+   "ទម្លាប់",
+   "une habitude"
+  ],
+  [
+   "ក្រោកពីព្រលឹម",
+   "se lever tôt"
+  ],
+  [
+   "សុបិន",
+   "un rêve"
+  ],
+  [
+   "សង្ឃឹម",
+   "espérer"
+  ],
+  [
+   "ចូលនិវត្តន៍",
+   "prendre sa retraite"
+  ],
+  [
+   "បើកហាង",
+   "ouvrir une boutique"
+  ],
+  [
+   "ម្ចាស់ហាង",
+   "commerçant(e)"
+  ],
+  [
+   "ស្រឡាញ់គ្នា",
+   "s'aimer"
+  ],
+  [
+   "គម្រោង",
+   "un projet"
+  ],
+  [
+   "ជោគជ័យ",
+   "réussir, le succès"
+  ],
+  [
+   "ដាំផ្កា",
+   "cultiver des fleurs"
+  ]
+ ],
+ "elite": {
+  "sig": {
+   "A": {
+    "id": "blind",
+    "name": "Souffle de Jade",
+    "win": "tu détournes les yeux à temps : riposte double",
+    "lose": "le souffle de Jade t'endort à moitié, et à la question suivante les réponses se voilent au bout de 3 secondes : souviens-toi d'elles",
+    "km": {
+     "name": "ដង្ហើមរបស់ Jade",
+     "win": "អ្នកបែរមុខចេញទាន់៖ វាយតបពីរដង",
+     "lose": "ដង្ហើមរបស់ Jade ធ្វើឲ្យអ្នកងងុយដេក ហើយនៅសំណួរបន្ទាប់ ចម្លើយបាត់ក្រោយ ៣ វិនាទី៖ ចាំវាឲ្យបាន"
+    }
+   },
+   "H": {
+    "id": "hex",
+    "name": "Maléfice magram",
+    "win": "tu brises le maléfice : riposte double",
+    "lose": "il plante un totem vaudou, et tes 2 bonnes réponses suivantes frappent le totem au lieu de lui",
+    "km": {
+     "name": "បណ្ដាសា Magram",
+     "win": "អ្នកបំបែកបណ្ដាសា៖ វាយតបពីរដង",
+     "lose": "វាដោត totem មួយ ហើយចម្លើយត្រូវ ២ បន្ទាប់របស់អ្នក វាយ totem ជំនួសវា"
+    }
+   }
+  },
+  "name": {
+   "A": "Jade",
+   "H": "Chaman magram"
+  },
+  "story": {
+   "A": "Jade, une dragonne verte égarée hors du Rêve, survole le marais et endort les voyageurs. Montre que tu sais raconter une nouvelle vie pour la tenir éveillée… et la vaincre.",
+   "H": "Un chaman du clan Magram tend des embuscades aux colons de Proie-de-l'Ombre. Raconte qui tu es devenu et depuis quand : chaque phrase juste brise un de ses totems."
+  },
+  "n": 10,
+  "pool": [
+   "q1",
+   "q2",
+   "q3",
+   "q4",
+   "q5"
+  ],
+  "mechanic": null,
+  "km": {
+   "story": {
+    "A": "Jade ជានាគបៃតង។ វាហោះពីលើវាលភក់ ហើយធ្វើឲ្យអ្នកដំណើរដេកលក់។ និយាយពីជីវិតថ្មីឲ្យត្រូវ ដើម្បីកុំឲ្យដេកលក់ ហើយវាយឈ្នះវា។",
+    "H": "គ្រូមន្តអាគមនៃត្រកូល Magram វាយប្រហារអ្នកភូមិ Proie-de-l'Ombre។ និយាយថាអ្នកបានក្លាយជាអ្វី និងតាំងពីពេលណា៖ ឃ្លាត្រូវមួយ បំបែក totem មួយ។"
+   }
+  }
+ },
+ "dungeon": {
+  "A": "st1",
+  "H": "mara1"
+ },
+ "quests": [
+  {
+   "id": "q1",
+   "title": "Tout quitter",
+   "giver": {
+    "A": "Sergente Hilda Rochefer",
+    "H": "Guetteuse Lune-Grise"
+   },
+   "story": "Beaucoup de gens arrivent ici pour recommencer leur vie : un nouveau travail, une nouvelle maison, loin de la ville. Apprends à dire qu'on a décidé de changer de vie et de tout quitter.",
+   "km": {
+    "title": "ចាប់ផ្ដើមជីវិតថ្មី",
+    "story": "មនុស្សជាច្រើនមកទីនេះ ព្រោះចង់បានជីវិតថ្មី៖ ការងារថ្មី ផ្ទះថ្មី ឆ្ងាយពីទីក្រុង។ រៀននិយាយថា អ្នកសម្រេចចិត្តផ្លាស់ប្ដូរជីវិត ហើយចាកចេញ។"
+   },
+   "ce": {
+    "doc": {
+     "kind": "mail",
+     "label": "Une lettre arrivée au village",
+     "from": "សុភា",
+     "title": "ជីវិតថ្មីរបស់ខ្ញុំ",
+     "lines": [
+      "ជំរាបសួរ បងស្រី!",
+      "ខែមុន ខ្ញុំបានឈប់ធ្វើការនៅធនាគារ ហើយចាកចេញពីភ្នំពេញ។",
+      "ឥឡូវខ្ញុំរស់នៅស្រុកស្រែ ក្នុងខេត្តតាកែវ។",
+      "ខ្ញុំដាំផ្កា ហើយយកទៅលក់នៅផ្សារ។ ជីវិតខ្ញុំស្ងប់ជាងមុន។",
+      "ពេលខ្លះ ខ្ញុំនឹកស្រុក ប៉ុន្តែខ្ញុំមិនស្ដាយក្រោយទេ។",
+      "មកលេងខ្ញុំនៅខែមិនា!"
+     ],
+     "km": {
+      "label": "សំបុត្រមួយមកដល់ភូមិ"
+     }
+    },
+    "qs": [
+     {
+      "q": "Qu'a fait Sophea le mois dernier ?",
+      "opts": [
+       "elle a quitté son travail à la banque",
+       "elle a acheté une maison en ville",
+       "elle a commencé un travail à la banque"
+      ],
+      "km": {
+       "q": "ខែមុន សុភាធ្វើអី?",
+       "opts": [
+        "លែងធ្វើការនៅធនាគារ",
+        "ទិញផ្ទះនៅទីក្រុង",
+        "ចាប់ផ្ដើមធ្វើការនៅធនាគារ"
+       ]
+      }
+     },
+     {
+      "q": "Comment gagne-t-elle sa vie maintenant ?",
+      "opts": [
+       "elle fait pousser des fleurs et les vend",
+       "elle tient une boutique en ville",
+       "elle pêche dans le fleuve"
+      ],
+      "km": {
+       "q": "ឥឡូវគាត់រកលុយដោយរបៀបណា?",
+       "opts": [
+        "ដាំផ្កា ហើយលក់",
+        "បើកហាងនៅទីក្រុង",
+        "នេសាទនៅទន្លេ"
+       ]
+      }
+     },
+     {
+      "q": "Que pense-t-elle de son choix ?",
+      "opts": [
+       "elle ne le regrette pas, même si sa région lui manque parfois",
+       "elle veut retourner vivre à Phnom Penh",
+       "elle s'ennuie à la campagne"
+      ],
+      "km": {
+       "q": "គាត់គិតយ៉ាងម៉េចពីការសម្រេចចិត្តរបស់គាត់?",
+       "opts": [
+        "មិនស្ដាយក្រោយទេ ទោះបីពេលខ្លះនឹកស្រុក",
+        "ចង់ត្រឡប់ទៅរស់នៅភ្នំពេញវិញ",
+        "ធុញនៅស្រុកស្រែ"
+       ]
+      }
+     }
+    ]
+   },
+   "items": [
+    {
+     "t": "p",
+     "pairs": [
+      [
+       "ផ្លាស់ប្ដូរ",
+       "changer"
+      ],
+      [
+       "ជីវិតថ្មី",
+       "une nouvelle vie"
+      ],
+      [
+       "ចាកចេញ",
+       "quitter, partir"
+      ],
+      [
+       "ស្រុកស្រែ",
+       "la campagne"
+      ],
+      [
+       "ឈប់ធ្វើការ",
+       "arrêter de travailler"
+      ],
+      [
+       "សម្រេចចិត្ត",
+       "décider"
+      ]
+     ]
+    },
+    {
+     "t": "c",
+     "q": "« J'ai quitté la ville. »",
+     "opts": [
+      "ខ្ញុំបានចាកចេញពីទីក្រុង",
+      "ខ្ញុំរស់នៅទីក្រុង",
+      "ខ្ញុំធ្វើការនៅទីក្រុង"
+     ],
+     "a": "ខ្ញុំបានចាកចេញពីទីក្រុង",
+     "km": {
+      "q": "ពីមុនអ្នករស់នៅទីក្រុង។ ឥឡូវអ្នកលែងនៅទីនោះហើយ។ តើត្រូវនិយាយថាម៉េច?"
+     }
+    },
+    {
+     "t": "l",
+     "say": "ខ្ញុំឈប់ធ្វើការនៅធនាគារ ហើយបើកហាងកាហ្វេ",
+     "q": "Qu'a fait la personne ?",
+     "opts": [
+      "elle a ouvert un café",
+      "elle a commencé à la banque",
+      "elle a déménagé à la campagne"
+     ],
+     "a": "elle a ouvert un café",
+     "km": {
+      "q": "គាត់ធ្វើអី?",
+      "opts": [
+       "គាត់បើកហាងកាហ្វេ",
+       "គាត់ចាប់ផ្ដើមធ្វើការនៅធនាគារ",
+       "គាត់រើទៅនៅស្រុកស្រែ"
+      ],
+      "a": "គាត់បើកហាងកាហ្វេ"
+     }
+    },
+    {
+     "t": "dlg",
+     "npc": {
+      "A": "Sergente Hilda Rochefer",
+      "H": "Guetteuse Lune-Grise"
+     },
+     "v": "f",
+     "line": "ហេតុអីបានជាបងរើមកនៅទីនេះ?",
+     "fr": "Pourquoi tu es venu habiter ici ?",
+     "opts": [
+      "ព្រោះខ្ញុំចង់បានជីវិតថ្មី",
+      "ខ្ញុំរើផ្ទះឆ្នាំមុន",
+      "នៅស្រុកស្រែ"
+     ],
+     "a": "ព្រោះខ្ញុំចង់បានជីវិតថ្មី"
+    },
+    {
+     "t": "g",
+     "q": "ខ្ញុំចង់___ជីវិតរបស់ខ្ញុំ",
+     "fr": "Je veux changer ma vie.",
+     "opts": [
+      "ផ្លាស់ប្ដូរ",
+      "រើផ្ទះ",
+      "ឈប់"
+     ],
+     "a": "ផ្លាស់ប្ដូរ"
+    },
+    {
+     "t": "o",
+     "fr": "Mon père habite à la campagne avec ma mère.",
+     "words": [
+      "ឪពុកខ្ញុំ",
+      "រស់នៅ",
+      "ស្រុកស្រែ",
+      "ជាមួយម្ដាយខ្ញុំ"
+     ],
+     "km": {
+      "fr": "ឪពុកបងរស់នៅឯណា? ជាមួយអ្នកណា?"
+     }
+    },
+    {
+     "t": "s",
+     "cats": [
+      "Lieu",
+      "Action"
+     ],
+     "items": [
+      [
+       "ទីក្រុង",
+       0
+      ],
+      [
+       "ស្រុកស្រែ",
+       0
+      ],
+      [
+       "ខេត្ត",
+       0
+      ],
+      [
+       "ចាកចេញ",
+       1
+      ],
+      [
+       "ឈប់ធ្វើការ",
+       1
+      ],
+      [
+       "ផ្លាស់ប្ដូរ",
+       1
+      ],
+      [
+       "សម្រេចចិត្ត",
+       1
+      ]
+     ],
+     "km": {
+      "cats": [
+       "កន្លែង",
+       "សកម្មភាព"
+      ]
+     }
+    },
+    {
+     "t": "e",
+     "ctx": "« J'ai décidé de changer de vie. »",
+     "toks": [
+      "ខ្ញុំ",
+      "សម្រេចចិត្ត",
+      "ឈប់ធ្វើការ",
+      "ជីវិត"
+     ],
+     "bad": 2,
+     "fix": "ខ្ញុំសម្រេចចិត្តផ្លាស់ប្ដូរជីវិត",
+     "km": {
+      "ctx": "អ្នកចង់បានជីវិតថ្មី ហើយអ្នកគិតរួចហើយ។"
+     }
+    },
+    {
+     "t": "t",
+     "q": "Écris « une nouvelle vie » en khmer.",
+     "a": [
+      "ជីវិតថ្មី"
+     ],
+     "km": {
+      "q": "សរសេរ៖ ជីវិត + ពាក្យផ្ទុយពី «ចាស់»"
+     }
+    },
+    {
+     "t": "d",
+     "say": "ខ្ញុំចង់បានជីវិតថ្មី"
+    }
+   ],
+   "exam": [
+    {
+     "t": "c",
+     "q": "« Elle a arrêté de travailler. »",
+     "opts": [
+      "គាត់ឈប់ធ្វើការហើយ",
+      "គាត់ចាប់ផ្ដើមធ្វើការ",
+      "គាត់ធ្វើការច្រើន"
+     ],
+     "a": "គាត់ឈប់ធ្វើការហើយ",
+     "km": {
+      "q": "គាត់លែងទៅធ្វើការទៀតហើយ។ តើត្រូវនិយាយថាម៉េច?"
+     }
+    },
+    {
+     "t": "l",
+     "say": "បងស្រីខ្ញុំរើទៅនៅខេត្តកំពត",
+     "q": "Où est partie habiter sa sœur ?",
+     "opts": [
+      "à Kampot",
+      "à Phnom Penh",
+      "à Siem Reap"
+     ],
+     "a": "à Kampot",
+     "km": {
+      "q": "បងស្រីរបស់គាត់ទៅរស់នៅឯណា?",
+      "opts": [
+       "កំពត",
+       "ភ្នំពេញ",
+       "សៀមរាប"
+      ],
+      "a": "កំពត"
+     }
+    },
+    {
+     "t": "g",
+     "q": "គាត់___ពីទីក្រុង ទៅរស់នៅស្រុកស្រែ",
+     "fr": "Il a quitté la ville pour vivre à la campagne.",
+     "opts": [
+      "ចាកចេញ",
+      "ផ្លាស់ប្ដូរ",
+      "ចាប់ផ្ដើម"
+     ],
+     "a": "ចាកចេញ"
+    },
+    {
+     "t": "dlg",
+     "npc": {
+      "A": "Sergente Hilda Rochefer",
+      "H": "Guetteuse Lune-Grise"
+     },
+     "v": "f",
+     "line": "បងសប្បាយចិត្តនឹងជីវិតថ្មីទេ?",
+     "fr": "Tu es content de ta nouvelle vie ?",
+     "opts": [
+      "សប្បាយចិត្តណាស់",
+      "ខ្ញុំរើផ្ទះហើយ",
+      "នៅទីក្រុង"
+     ],
+     "a": "សប្បាយចិត្តណាស់"
+    },
+    {
+     "t": "o",
+     "fr": "Je veux commencer une nouvelle vie.",
+     "words": [
+      "ខ្ញុំ",
+      "ចង់",
+      "ចាប់ផ្ដើម",
+      "ជីវិតថ្មី"
+     ],
+     "km": {
+      "fr": "បងចង់ធ្វើអីនៅទីនេះ?"
+     }
+    },
+    {
+     "t": "t",
+     "q": "Écris « décider » en khmer.",
+     "a": [
+      "សម្រេចចិត្ត"
+     ],
+     "km": {
+      "q": "បំពេញ៖ ខ្ញុំគិតរួចហើយ៖ ខ្ញុំ___ទៅរស់នៅស្រុកស្រែ"
+     }
+    },
+    {
+     "t": "c",
+     "q": "« la campagne »",
+     "opts": [
+      "ស្រុកស្រែ",
+      "ទីក្រុង",
+      "ខេត្ត"
+     ],
+     "a": "ស្រុកស្រែ",
+     "km": {
+      "q": "កន្លែងដែលមានស្រែ មានគោ គ្មានឡានច្រើន៖"
+     }
+    },
+    {
+     "t": "l",
+     "say": "ឪពុកខ្ញុំឈប់ធ្វើការឆ្នាំនេះ",
+     "q": "Que fait son père cette année ?",
+     "opts": [
+      "il arrête de travailler",
+      "il change de travail",
+      "il déménage"
+     ],
+     "a": "il arrête de travailler",
+     "km": {
+      "q": "ឆ្នាំនេះ ឪពុករបស់គាត់ធ្វើអី?",
+      "opts": [
+       "ឈប់ធ្វើការ",
+       "ប្ដូរការងារ",
+       "រើផ្ទះ"
+      ],
+      "a": "ឈប់ធ្វើការ"
+     }
+    }
+   ]
+  },
+  {
+   "id": "q2",
+   "title": "Depuis quand ?",
+   "giver": {
+    "A": "Sergente Hilda Rochefer",
+    "H": "Guetteuse Lune-Grise"
+   },
+   "story": "Au poste, on note qui est arrivé et quand. Tu sais déjà dire une durée avec ហើយ ; il te manque le point de départ : « depuis 2020 », « depuis ce moment-là ».",
+   "items": [
+    {
+     "t": "p",
+     "pairs": [
+      [
+       "តាំងពី",
+       "depuis (un point de départ)"
+      ],
+      [
+       "តាំងពីពេលនោះមក",
+       "depuis ce moment-là"
+      ],
+      [
+       "ស្រុកកំណើត",
+       "le pays natal"
+      ],
+      [
+       "នឹកស្រុក",
+       "avoir le mal du pays"
+      ],
+      [
+       "ខែមិនា",
+       "mars"
+      ],
+      [
+       "តាំងលំនៅ",
+       "s'installer"
+      ]
+     ]
+    },
+    {
+     "t": "g",
+     "q": "ខ្ញុំរៀនភាសាខ្មែរ___ឆ្នាំ២០២៣មក",
+     "fr": "J'apprends le khmer depuis 2023.",
+     "opts": [
+      "តាំងពី",
+      "ហើយ",
+      "កាលពី"
+     ],
+     "a": "តាំងពី"
+    },
+    {
+     "t": "g",
+     "q": "ខ្ញុំរៀនភាសាខ្មែរបីឆ្នាំ___",
+     "fr": "J'apprends le khmer depuis trois ans.",
+     "opts": [
+      "ហើយ",
+      "តាំងពី",
+      "មក"
+     ],
+     "a": "ហើយ"
+    },
+    {
+     "t": "c",
+     "q": "« Il habite à Battambang depuis 2019. »",
+     "opts": [
+      "គាត់រស់នៅបាត់ដំបងតាំងពីឆ្នាំ២០១៩មក",
+      "គាត់រស់នៅបាត់ដំបងឆ្នាំ២០១៩ហើយ",
+      "គាត់រស់នៅបាត់ដំបងកាលពីឆ្នាំ២០១៩"
+     ],
+     "a": "គាត់រស់នៅបាត់ដំបងតាំងពីឆ្នាំ២០១៩មក",
+     "km": {
+      "q": "គាត់មករស់នៅបាត់ដំបងនៅឆ្នាំ២០១៩ ហើយឥឡូវគាត់នៅតែរស់នៅទីនោះ។ តើត្រូវនិយាយថាម៉េច?"
+     }
+    },
+    {
+     "t": "l",
+     "say": "ខ្ញុំធ្វើការនៅទីនេះតាំងពីខែមិនាមក",
+     "q": "Depuis quand travaille-t-il ici ?",
+     "opts": [
+      "depuis mars",
+      "depuis trois mois",
+      "depuis mai"
+     ],
+     "a": "depuis mars",
+     "km": {
+      "q": "គាត់ធ្វើការនៅទីនេះតាំងពីពេលណា?",
+      "opts": [
+       "ខែមិនា",
+       "បីខែមុន",
+       "ខែឧសភា"
+      ],
+      "a": "ខែមិនា"
+     }
+    },
+    {
+     "t": "dlg",
+     "npc": {
+      "A": "Sergente Hilda Rochefer",
+      "H": "Guetteuse Lune-Grise"
+     },
+     "v": "f",
+     "line": "បងរស់នៅកម្ពុជាយូរហើយឬនៅ?",
+     "fr": "Ça fait longtemps que tu vis au Cambodge ?",
+     "opts": [
+      "ប្រាំបីឆ្នាំហើយ",
+      "តាំងពីស្អែក",
+      "ខ្ញុំរើផ្ទះ"
+     ],
+     "a": "ប្រាំបីឆ្នាំហើយ"
+    },
+    {
+     "t": "o",
+     "fr": "Depuis ce moment-là, je suis heureux.",
+     "words": [
+      "តាំងពីពេលនោះមក",
+      "ខ្ញុំ",
+      "សប្បាយចិត្ត"
+     ],
+     "km": {
+      "fr": "បងសប្បាយចិត្តតាំងពីពេលណា?"
+     }
+    },
+    {
+     "t": "g",
+     "q": "យើង___នៅសៀមរាបតាំងពីឆ្នាំ២០២២មក",
+     "fr": "Nous sommes installés à Siem Reap depuis 2022.",
+     "opts": [
+      "តាំងលំនៅ",
+      "នឹកស្រុក",
+      "ចាកចេញ"
+     ],
+     "a": "តាំងលំនៅ"
+    },
+    {
+     "t": "s",
+     "cats": [
+      "Une date : តាំងពី",
+      "Une durée : ហើយ"
+     ],
+     "items": [
+      [
+       "ឆ្នាំ២០២០",
+       0
+      ],
+      [
+       "ខែមករា",
+       0
+      ],
+      [
+       "ពេលនោះ",
+       0
+      ],
+      [
+       "បីឆ្នាំ",
+       1
+      ],
+      [
+       "ពីរខែ",
+       1
+      ],
+      [
+       "មួយសប្ដាហ៍",
+       1
+      ],
+      [
+       "ខែមិនា",
+       0
+      ]
+     ],
+     "km": {
+      "cats": [
+       "ថ្ងៃខែឆ្នាំ៖ តាំងពី",
+       "រយៈពេល៖ ហើយ"
+      ]
+     }
+    },
+    {
+     "t": "e",
+     "ctx": "« Je travaille ici depuis 2020. »",
+     "toks": [
+      "ខ្ញុំ",
+      "ធ្វើការ",
+      "នៅទីនេះ",
+      "កាលពី",
+      "ឆ្នាំ២០២០",
+      "មក"
+     ],
+     "bad": 3,
+     "fix": "ខ្ញុំធ្វើការនៅទីនេះតាំងពីឆ្នាំ២០២០មក",
+     "km": {
+      "ctx": "អ្នកចាប់ផ្ដើមធ្វើការនៅទីនេះឆ្នាំ២០២០ ហើយនៅតែធ្វើការ។"
+     }
+    },
+    {
+     "t": "t",
+     "q": "Écris « depuis » (devant une date) en khmer.",
+     "a": [
+      "តាំងពី"
+     ],
+     "km": {
+      "q": "បំពេញ៖ ខ្ញុំនៅទីនេះ___ឆ្នាំ២០២០មក"
+     }
+    },
+    {
+     "t": "d",
+     "say": "ខ្ញុំនៅទីនេះតាំងពីឆ្នាំមុនមក"
+    }
+   ],
+   "exam": [
+    {
+     "t": "g",
+     "q": "គាត់រៀនធ្វើម្ហូប___ខែមុនមក",
+     "fr": "Elle apprend à cuisiner depuis le mois dernier.",
+     "opts": [
+      "តាំងពី",
+      "ហើយ",
+      "កាលពី"
+     ],
+     "a": "តាំងពី"
+    },
+    {
+     "t": "g",
+     "q": "យើងស្គាល់គ្នាប្រាំឆ្នាំ___",
+     "fr": "Nous nous connaissons depuis cinq ans.",
+     "opts": [
+      "ហើយ",
+      "តាំងពី",
+      "មក"
+     ],
+     "a": "ហើយ"
+    },
+    {
+     "t": "c",
+     "q": "« Depuis ce moment-là, elle est installée à Kep. »",
+     "opts": [
+      "តាំងពីពេលនោះមក គាត់តាំងលំនៅនៅកែប",
+      "ពេលនោះ គាត់ទៅលេងកែប",
+      "គាត់តាំងលំនៅនៅកែបបីឆ្នាំហើយ"
+     ],
+     "a": "តាំងពីពេលនោះមក គាត់តាំងលំនៅនៅកែប",
+     "km": {
+      "q": "ពេលនោះ គាត់មករស់នៅកែប។ ឥឡូវគាត់នៅតែនៅកែប។ តើត្រូវនិយាយថាម៉េច?"
+     }
+    },
+    {
+     "t": "l",
+     "say": "ខ្ញុំមិនបានទៅស្រុកកំណើតតាំងពីឆ្នាំ២០២២មក",
+     "q": "Depuis quand n'est-il pas allé dans son pays natal ?",
+     "opts": [
+      "depuis 2022",
+      "depuis 2012",
+      "depuis l'an dernier"
+     ],
+     "a": "depuis 2022",
+     "km": {
+      "q": "គាត់មិនបានទៅស្រុកកំណើតតាំងពីពេលណា?",
+      "opts": [
+       "ឆ្នាំ២០២២",
+       "ឆ្នាំ២០១២",
+       "ឆ្នាំមុន"
+      ],
+      "a": "ឆ្នាំ២០២២"
+     }
+    },
+    {
+     "t": "dlg",
+     "npc": {
+      "A": "Sergente Hilda Rochefer",
+      "H": "Guetteuse Lune-Grise"
+     },
+     "v": "f",
+     "line": "បងរៀនភាសាខ្មែរតាំងពីពេលណា?",
+     "fr": "Tu apprends le khmer depuis quand ?",
+     "opts": [
+      "តាំងពីឆ្នាំ២០២៤មក",
+      "ឆ្នាំក្រោយ",
+      "នៅសាលា"
+     ],
+     "a": "តាំងពីឆ្នាំ២០២៤មក"
+    },
+    {
+     "t": "o",
+     "fr": "J'habite ici depuis janvier.",
+     "words": [
+      "ខ្ញុំ",
+      "រស់នៅទីនេះ",
+      "តាំងពីខែមករា",
+      "មក"
+     ],
+     "km": {
+      "fr": "បងរស់នៅទីនេះតាំងពីពេលណា?"
+     }
+    },
+    {
+     "t": "t",
+     "q": "Écris « pays natal » en khmer.",
+     "a": [
+      "ស្រុកកំណើត"
+     ],
+     "km": {
+      "q": "សរសេរពាក្យ៖ កន្លែងដែលអ្នកកើត"
+     }
+    },
+    {
+     "t": "e",
+     "ctx": "« Il est malade depuis deux jours. »",
+     "toks": [
+      "គាត់",
+      "ឈឺ",
+      "តាំងពី",
+      "ពីរថ្ងៃ"
+     ],
+     "bad": 2,
+     "fix": "គាត់ឈឺពីរថ្ងៃហើយ",
+     "km": {
+      "ctx": "គាត់ចាប់ផ្ដើមឈឺកាលពីពីរថ្ងៃមុន ហើយនៅតែឈឺ។"
+     }
+    }
+   ],
+   "km": {
+    "title": "តាំងពីពេលណា?",
+    "story": "នៅប៉ុស្តិ៍ គេសរសេរថា អ្នកណាមកដល់ ហើយមកពេលណា។ អ្នកចេះប្រើ «ហើយ» សម្រាប់រយៈពេលរួចហើយ។ ឥឡូវរៀនប្រើ «តាំងពី … មក»។"
+   }
+  },
+  {
+   "id": "q3",
+   "title": "Devenir quelqu'un d'autre",
+   "giver": {
+    "A": "Vieux Tobias, ancien soldat",
+    "H": "Kor'gal, pêcheur de la côte"
+   },
+   "story": "Un ancien soldat devenu menuisier, un village devenu ville : ici, tout le monde a changé. Tu sais déjà dire ce qu'on veut devenir (ចង់ក្លាយជា) ; apprends à dire ce qu'on est devenu, où l'on est né et où l'on a grandi.",
+   "items": [
+    {
+     "t": "p",
+     "pairs": [
+      [
+       "អ្នកនេសាទ",
+       "pêcheur"
+      ],
+      [
+       "ជាងឈើ",
+       "menuisier"
+      ],
+      [
+       "អតីត",
+       "ancien, ex-"
+      ],
+      [
+       "កើត",
+       "naître"
+      ],
+      [
+       "ធំឡើង",
+       "grandir"
+      ],
+      [
+       "ប្រែទៅជា",
+       "se transformer en"
+      ]
+     ]
+    },
+    {
+     "t": "g",
+     "q": "គាត់បាន___អ្នកនេសាទ",
+     "fr": "Il est devenu pêcheur.",
+     "opts": [
+      "ក្លាយជា",
+      "តាំងពី",
+      "ឈប់"
+     ],
+     "a": "ក្លាយជា"
+    },
+    {
+     "t": "c",
+     "q": "« Mon fils veut devenir menuisier. »",
+     "opts": [
+      "កូនប្រុសខ្ញុំចង់ក្លាយជាជាងឈើ",
+      "កូនប្រុសខ្ញុំជាជាងឈើ",
+      "កូនប្រុសខ្ញុំចង់ទិញឈើ"
+     ],
+     "a": "កូនប្រុសខ្ញុំចង់ក្លាយជាជាងឈើ",
+     "km": {
+      "q": "កូនប្រុសខ្ញុំចូលចិត្តធ្វើតុ និងកៅអី។ ថ្ងៃក្រោយ គាត់ចង់ធ្វើការនេះ។ តើត្រូវនិយាយថាម៉េច?"
+     }
+    },
+    {
+     "t": "l",
+     "say": "គាត់ជាអតីតទាហាន ឥឡូវគាត់ក្លាយជាជាងឈើ",
+     "q": "Que fait-il maintenant ?",
+     "opts": [
+      "il est menuisier",
+      "il est soldat",
+      "il est pêcheur"
+     ],
+     "a": "il est menuisier",
+     "km": {
+      "q": "ឥឡូវគាត់ធ្វើការអី?",
+      "opts": [
+       "ជាងឈើ",
+       "ទាហាន",
+       "អ្នកនេសាទ"
+      ],
+      "a": "ជាងឈើ"
+     }
+    },
+    {
+     "t": "dlg",
+     "npc": {
+      "A": "Vieux Tobias, ancien soldat",
+      "H": "Kor'gal, pêcheur de la côte"
+     },
+     "v": "m",
+     "line": "កូនបងចង់ក្លាយជាអ្វី?",
+     "fr": "Que veut devenir ton enfant ?",
+     "opts": [
+      "ចង់ក្លាយជាចុងភៅ",
+      "រៀនបីឆ្នាំហើយ",
+      "នៅភ្នំពេញ"
+     ],
+     "a": "ចង់ក្លាយជាចុងភៅ"
+    },
+    {
+     "t": "g",
+     "q": "ភូមិតូចនេះប្រែ___ទីក្រុង",
+     "fr": "Ce petit village est devenu une ville.",
+     "opts": [
+      "ទៅជា",
+      "តាំងពី",
+      "ហើយ"
+     ],
+     "a": "ទៅជា"
+    },
+    {
+     "t": "o",
+     "fr": "J'ai grandi à la campagne.",
+     "words": [
+      "ខ្ញុំ",
+      "ធំឡើង",
+      "នៅ",
+      "ស្រុកស្រែ"
+     ],
+     "km": {
+      "fr": "បងធំឡើងនៅឯណា?"
+     }
+    },
+    {
+     "t": "s",
+     "cats": [
+      "Métier",
+      "Lieu de travail"
+     ],
+     "items": [
+      [
+       "ទាហាន",
+       0
+      ],
+      [
+       "កសិករ",
+       0
+      ],
+      [
+       "ជាងឈើ",
+       0
+      ],
+      [
+       "អ្នកនេសាទ",
+       0
+      ],
+      [
+       "ស្រែ",
+       1
+      ],
+      [
+       "ផ្ទះបាយ",
+       1
+      ],
+      [
+       "សមុទ្រ",
+       1
+      ]
+     ],
+     "km": {
+      "cats": [
+       "មុខរបរ",
+       "កន្លែងធ្វើការ"
+      ]
+     }
+    },
+    {
+     "t": "e",
+     "ctx": "« Il est devenu soldat. »",
+     "toks": [
+      "គាត់",
+      "បាន",
+      "តាំងពី",
+      "ទាហាន"
+     ],
+     "bad": 2,
+     "fix": "គាត់បានក្លាយជាទាហាន",
+     "km": {
+      "ctx": "ពីមុនគាត់ជាសិស្ស។ ឥឡូវគាត់ជាទាហាន។"
+     }
+    },
+    {
+     "t": "t",
+     "q": "Écris « naître » en khmer.",
+     "a": [
+      "កើត"
+     ],
+     "km": {
+      "q": "បំពេញ៖ ខ្ញុំ___នៅឆ្នាំ១៩៩០ នៅប្រទេសបារាំង"
+     }
+    },
+    {
+     "t": "d",
+     "say": "គាត់ក្លាយជាគ្រូបង្រៀន"
+    }
+   ],
+   "exam": [
+    {
+     "t": "l",
+     "say": "ខ្ញុំកើតនៅបាត់ដំបង ហើយធំឡើងនៅភ្នំពេញ",
+     "q": "Où a-t-il grandi ?",
+     "opts": [
+      "à Phnom Penh",
+      "à Battambang",
+      "à Kampot"
+     ],
+     "a": "à Phnom Penh",
+     "km": {
+      "q": "គាត់ធំឡើងនៅឯណា?",
+      "opts": [
+       "ភ្នំពេញ",
+       "បាត់ដំបង",
+       "កំពត"
+      ],
+      "a": "ភ្នំពេញ"
+     }
+    },
+    {
+     "t": "g",
+     "q": "ទឹកកកប្រែ___ទឹក",
+     "fr": "La glace devient de l'eau.",
+     "opts": [
+      "ទៅជា",
+      "តាំងពី",
+      "ហើយ"
+     ],
+     "a": "ទៅជា"
+    },
+    {
+     "t": "c",
+     "q": "« C'est un ancien soldat. »",
+     "opts": [
+      "គាត់ជាអតីតទាហាន",
+      "គាត់ចង់ក្លាយជាទាហាន",
+      "គាត់ជាទាហានថ្មី"
+     ],
+     "a": "គាត់ជាអតីតទាហាន",
+     "km": {
+      "q": "ពីមុនគាត់ជាទាហាន។ ឥឡូវគាត់លែងជាទាហានហើយ។ តើត្រូវនិយាយថាម៉េច?"
+     }
+    },
+    {
+     "t": "l",
+     "say": "បងប្រុសខ្ញុំចង់ក្លាយជាអ្នកនេសាទនៅកំពត",
+     "q": "Que veut devenir son grand frère ?",
+     "opts": [
+      "pêcheur",
+      "cuisinier",
+      "soldat"
+     ],
+     "a": "pêcheur",
+     "km": {
+      "q": "បងប្រុសរបស់គាត់ចង់ក្លាយជាអ្វី?",
+      "opts": [
+       "អ្នកនេសាទ",
+       "ចុងភៅ",
+       "ទាហាន"
+      ],
+      "a": "អ្នកនេសាទ"
+     }
+    },
+    {
+     "t": "dlg",
+     "npc": {
+      "A": "Vieux Tobias, ancien soldat",
+      "H": "Kor'gal, pêcheur de la côte"
+     },
+     "v": "m",
+     "line": "ពីមុនបងធ្វើការអី?",
+     "fr": "Avant, tu faisais quel travail ?",
+     "opts": [
+      "ពីមុនខ្ញុំជាទាហាន",
+      "ខ្ញុំចង់ក្លាយជាទាហាន",
+      "តាំងពីឆ្នាំមុនមក"
+     ],
+     "a": "ពីមុនខ្ញុំជាទាហាន"
+    },
+    {
+     "t": "o",
+     "fr": "Le village est devenu une grande ville.",
+     "words": [
+      "ភូមិ",
+      "បាន",
+      "ប្រែទៅជា",
+      "ទីក្រុងធំ"
+     ],
+     "km": {
+      "fr": "ភូមិនេះ ពីមុនតូច។ ឥឡូវយ៉ាងម៉េចដែរ?"
+     }
+    },
+    {
+     "t": "t",
+     "q": "Écris « pêcheur » en khmer.",
+     "a": [
+      "អ្នកនេសាទ"
+     ],
+     "km": {
+      "q": "សរសេរពាក្យ៖ មនុស្សដែលចាប់ត្រីនៅសមុទ្រ"
+     }
+    },
+    {
+     "t": "c",
+     "q": "« grandir »",
+     "opts": [
+      "ធំឡើង",
+      "កើត",
+      "ក្លាយជា"
+     ],
+     "a": "ធំឡើង",
+     "km": {
+      "q": "ក្មេងតូច ក្លាយជាមនុស្សធំ៖"
+     }
+    }
+   ],
+   "km": {
+    "title": "ក្លាយជាមនុស្សម្នាក់ទៀត",
+    "story": "ទាហានក្លាយជាអ្នកនេសាទ ភូមិប្រែទៅជាទីក្រុង៖ នៅទីនេះ អ្វីក៏ផ្លាស់ប្ដូរដែរ។ អ្នកចេះនិយាយ «ចង់ក្លាយជា» រួចហើយ។ ឥឡូវរៀននិយាយថា អ្នកណាបានក្លាយជាអ្វី។"
+   }
+  },
+  {
+   "id": "q4",
+   "title": "Avant et maintenant",
+   "giver": {
+    "A": "Vieux Tobias, ancien soldat",
+    "H": "Kor'gal, pêcheur de la côte"
+   },
+   "story": "Comparer sa vie d'avant et sa vie d'aujourd'hui : tu connais déjà ឥឡូវ, « maintenant » ; son contraire est ពីមុន, « avant ». Pour ce qu'on ne fait plus, tu connais déjà លែង. Apprends aussi à parler de tes habitudes, de tes rêves et de ce que tu espères.",
+   "items": [
+    {
+     "t": "p",
+     "pairs": [
+      [
+       "ពីមុន",
+       "avant, autrefois"
+      ],
+      [
+       "ទម្លាប់",
+       "une habitude"
+      ],
+      [
+       "ក្រោកពីព្រលឹម",
+       "se lever tôt"
+      ],
+      [
+       "សុបិន",
+       "un rêve"
+      ],
+      [
+       "សង្ឃឹម",
+       "espérer"
+      ]
+     ]
+    },
+    {
+     "t": "c",
+     "q": "« Avant j'habitais à Kampot, maintenant j'habite à Phnom Penh. »",
+     "opts": [
+      "ពីមុនខ្ញុំរស់នៅកំពត ឥឡូវខ្ញុំរស់នៅភ្នំពេញ",
+      "ពីមុនខ្ញុំរស់នៅភ្នំពេញ ឥឡូវខ្ញុំរស់នៅកំពត",
+      "ខ្ញុំរស់នៅកំពតនិងភ្នំពេញ"
+     ],
+     "a": "ពីមុនខ្ញុំរស់នៅកំពត ឥឡូវខ្ញុំរស់នៅភ្នំពេញ",
+     "km": {
+      "q": "កាលពីប្រាំឆ្នាំមុន អ្នកនៅកំពត។ ឆ្នាំនេះ អ្នកនៅភ្នំពេញ។ តើត្រូវនិយាយថាម៉េច?"
+     }
+    },
+    {
+     "t": "g",
+     "q": "ខ្ញុំ___ធ្វើការនៅធនាគារទៀតហើយ",
+     "fr": "Je ne travaille plus à la banque.",
+     "opts": [
+      "លែង",
+      "ពីមុន",
+      "ក្លាយជា"
+     ],
+     "a": "លែង"
+    },
+    {
+     "t": "l",
+     "say": "ពីមុនខ្ញុំក្រោកម៉ោងប្រាំពីរ ឥឡូវខ្ញុំក្រោកម៉ោងប្រាំ",
+     "q": "À quelle heure se lève-t-il maintenant ?",
+     "opts": [
+      "à 5 h",
+      "à 7 h",
+      "à 6 h"
+     ],
+     "a": "à 5 h",
+     "km": {
+      "q": "ឥឡូវគាត់ក្រោកម៉ោងប៉ុន្មាន?",
+      "opts": [
+       "ម៉ោងប្រាំ",
+       "ម៉ោងប្រាំពីរ",
+       "ម៉ោងប្រាំមួយ"
+      ],
+      "a": "ម៉ោងប្រាំ"
+     }
+    },
+    {
+     "t": "c",
+     "q": "« J'espère avoir une nouvelle vie. »",
+     "opts": [
+      "ខ្ញុំសង្ឃឹមថានឹងមានជីវិតថ្មី",
+      "ខ្ញុំមានជីវិតថ្មីហើយ",
+      "ខ្ញុំលែងចង់បានជីវិតថ្មី"
+     ],
+     "a": "ខ្ញុំសង្ឃឹមថានឹងមានជីវិតថ្មី",
+     "km": {
+      "q": "អ្នកមិនទាន់មានជីវិតថ្មីទេ ប៉ុន្តែអ្នកចង់បានខ្លាំង។ តើត្រូវនិយាយថាម៉េច?"
+     }
+    },
+    {
+     "t": "dlg",
+     "npc": {
+      "A": "Vieux Tobias, ancien soldat",
+      "H": "Kor'gal, pêcheur de la côte"
+     },
+     "v": "m",
+     "line": "បងនឹកជីវិតពីមុនទេ?",
+     "fr": "Ta vie d'avant te manque ?",
+     "opts": [
+      "នឹកបន្តិចដែរ",
+      "ពីមុនខ្ញុំជាទាហាន",
+      "តាំងពីឆ្នាំមុនមក"
+     ],
+     "a": "នឹកបន្តិចដែរ"
+    },
+    {
+     "t": "o",
+     "fr": "Je ne mange plus de viande.",
+     "words": [
+      "ខ្ញុំ",
+      "លែង",
+      "ញ៉ាំសាច់",
+      "ទៀតហើយ"
+     ],
+     "km": {
+      "fr": "បងនៅតែញ៉ាំសាច់ទេ?"
+     }
+    },
+    {
+     "t": "e",
+     "ctx": "« Avant, j'étais professeur. »",
+     "toks": [
+      "ឥឡូវ",
+      "ខ្ញុំ",
+      "ជា",
+      "គ្រូបង្រៀន"
+     ],
+     "bad": 0,
+     "fix": "ពីមុនខ្ញុំជាគ្រូបង្រៀន",
+     "km": {
+      "ctx": "កាលពីដប់ឆ្នាំមុន អ្នកបង្រៀននៅសាលា។"
+     }
+    },
+    {
+     "t": "t",
+     "q": "Écris « un rêve » en khmer.",
+     "a": [
+      "សុបិន",
+      "ក្ដីសុបិន",
+      "ក្តីសុបិន"
+     ],
+     "km": {
+      "q": "បំពេញ៖ ___របស់ខ្ញុំ គឺរស់នៅក្បែរសមុទ្រ"
+     }
+    },
+    {
+     "t": "d",
+     "say": "ពីមុនខ្ញុំរស់នៅស្រុកស្រែ"
+    }
+   ],
+   "exam": [
+    {
+     "t": "c",
+     "q": "« Il ne boit plus de café. »",
+     "opts": [
+      "គាត់លែងផឹកកាហ្វេហើយ",
+      "គាត់មិនទាន់ផឹកកាហ្វេ",
+      "គាត់ផឹកកាហ្វេច្រើន"
+     ],
+     "a": "គាត់លែងផឹកកាហ្វេហើយ",
+     "km": {
+      "q": "ពីមុនគាត់ផឹកកាហ្វេរាល់ព្រឹក។ ឥឡូវគាត់ផឹកតែទឹកក្រូច។ តើត្រូវនិយាយថាម៉េច?"
+     }
+    },
+    {
+     "t": "g",
+     "q": "___ខ្ញុំខ្ជិល ឥឡូវខ្ញុំក្រោកពីព្រលឹមរាល់ថ្ងៃ",
+     "fr": "Avant j'étais paresseux, maintenant je me lève tôt tous les jours.",
+     "opts": [
+      "ពីមុន",
+      "ឥឡូវ",
+      "តាំងពី"
+     ],
+     "a": "ពីមុន"
+    },
+    {
+     "t": "l",
+     "say": "ពីមុនសុបិនរបស់ខ្ញុំគឺក្លាយជាគ្រូ ឥឡូវខ្ញុំជាគ្រូហើយ",
+     "q": "Quel était son rêve ?",
+     "opts": [
+      "devenir professeur",
+      "devenir médecin",
+      "ouvrir un café"
+     ],
+     "a": "devenir professeur",
+     "km": {
+      "q": "ពីមុន សុបិនរបស់គាត់គឺអ្វី?",
+      "opts": [
+       "ក្លាយជាគ្រូ",
+       "ក្លាយជាពេទ្យ",
+       "បើកហាងកាហ្វេ"
+      ],
+      "a": "ក្លាយជាគ្រូ"
+     }
+    },
+    {
+     "t": "dlg",
+     "npc": {
+      "A": "Vieux Tobias, ancien soldat",
+      "H": "Kor'gal, pêcheur de la côte"
+     },
+     "v": "m",
+     "line": "ឥឡូវបងរស់នៅឯណា?",
+     "fr": "Où habites-tu maintenant ?",
+     "opts": [
+      "ឥឡូវខ្ញុំរស់នៅសៀមរាប",
+      "ពីមុនខ្ញុំរស់នៅសៀមរាប",
+      "ខ្ញុំក្លាយជាគ្រូ"
+     ],
+     "a": "ឥឡូវខ្ញុំរស់នៅសៀមរាប"
+    },
+    {
+     "t": "o",
+     "fr": "Ma mère ne travaille plus.",
+     "words": [
+      "ម្ដាយខ្ញុំ",
+      "លែង",
+      "ធ្វើការ",
+      "ហើយ"
+     ],
+     "km": {
+      "fr": "ម្ដាយបងនៅតែធ្វើការទេ?"
+     }
+    },
+    {
+     "t": "t",
+     "q": "Écris « avant, autrefois » en khmer.",
+     "a": [
+      "ពីមុន"
+     ],
+     "km": {
+      "q": "សរសេរពាក្យផ្ទុយពី «ឥឡូវ»"
+     }
+    },
+    {
+     "t": "c",
+     "q": "« Mon pays natal me manque. »",
+     "opts": [
+      "ខ្ញុំនឹកស្រុកកំណើត",
+      "ខ្ញុំរស់នៅស្រុកកំណើត",
+      "ខ្ញុំលែងទៅស្រុកកំណើត"
+     ],
+     "a": "ខ្ញុំនឹកស្រុកកំណើត",
+     "km": {
+      "q": "អ្នកនៅឆ្ងាយពីស្រុកកំណើតយូរហើយ។ អ្នកចង់ត្រឡប់ទៅវិញ។ តើត្រូវនិយាយថាម៉េច?"
+     }
+    },
+    {
+     "t": "e",
+     "ctx": "« Maintenant il habite à Kep. »",
+     "toks": [
+      "ពីមុន",
+      "គាត់",
+      "រស់នៅ",
+      "កែប"
+     ],
+     "bad": 0,
+     "fix": "ឥឡូវគាត់រស់នៅកែប",
+     "km": {
+      "ctx": "ឆ្នាំនេះ គាត់រស់នៅកែប។"
+     }
+    },
+    {
+     "t": "o",
+     "fr": "J'espère que tu es heureux.",
+     "words": [
+      "ខ្ញុំ",
+      "សង្ឃឹមថា",
+      "បង",
+      "សប្បាយចិត្ត"
+     ],
+     "km": {
+      "fr": "បងចង់ឲ្យមិត្តសប្បាយចិត្ត។ តើបងនិយាយថាម៉េច?"
+     }
+    }
+   ],
+   "km": {
+    "title": "ពីមុន និងឥឡូវ",
+    "story": "ប្រៀបធៀបជីវិតពីមុន និងជីវិតឥឡូវ។ សម្រាប់អ្វីដែលលែងធ្វើ អ្នកស្គាល់ពាក្យ «លែង» រួចហើយ។"
+   }
+  },
+  {
+   "id": "q5",
+   "title": "Raconter son parcours",
+   "giver": {
+    "A": "Sergente Hilda Rochefer",
+    "H": "Guetteuse Lune-Grise"
+   },
+   "story": "Le soir, au feu de camp, chacun raconte sa vie : un amour, un projet, une boutique qui réussit, la retraite. Écoute et raconte la tienne.",
+   "km": {
+    "title": "និយាយពីជីវិតរបស់ខ្ញុំ",
+    "story": "ពេលល្ងាច ក្បែរភ្លើង អ្នករាល់គ្នានិយាយពីជីវិតរបស់ខ្លួន៖ រៀបការ ចូលនិវត្តន៍ បើកហាងថ្មី។ ស្ដាប់ ហើយនិយាយពីជីវិតរបស់អ្នក។"
+   },
+   "co": {
+    "title": "Un ancien soldat devenu pêcheur",
+    "km": {
+     "title": "អតីតទាហានក្លាយជាអ្នកនេសាទ"
+    },
+    "lines": [
+     {
+      "who": "La voyageuse",
+      "v": "f",
+      "km": "ពូរស់នៅទីនេះតាំងពីពេលណា?"
+     },
+     {
+      "who": "Le vieux pêcheur",
+      "v": "m",
+      "km": "តាំងពីឆ្នាំ២០១០មក។ ពីមុនពូជាទាហាន។"
+     },
+     {
+      "who": "La voyageuse",
+      "v": "f",
+      "km": "ហេតុអីបានជាពូក្លាយជាអ្នកនេសាទ?"
+     },
+     {
+      "who": "Le vieux pêcheur",
+      "v": "m",
+      "km": "ព្រោះពូស្រឡាញ់ទន្លេ។ ពូចង់បានជីវិតស្ងប់ស្ងាត់។"
+     },
+     {
+      "who": "La voyageuse",
+      "v": "f",
+      "km": "ពូនឹកជីវិតទាហានទេ?"
+     },
+     {
+      "who": "Le vieux pêcheur",
+      "v": "m",
+      "km": "អត់ទេ! ឥឡូវពូសប្បាយចិត្តជាងមុន។"
+     }
+    ],
+    "qs": [
+     {
+      "q": "Depuis quand l'homme vit-il ici ?",
+      "opts": [
+       "depuis plus de quinze ans",
+       "depuis l'an dernier",
+       "depuis sa naissance"
+      ],
+      "km": {
+       "q": "គាត់រស់នៅទីនេះតាំងពីពេលណា?",
+       "opts": [
+        "ជាង១៥ឆ្នាំមកហើយ",
+        "តាំងពីឆ្នាំមុន",
+        "តាំងពីគាត់កើត"
+       ]
+      }
+     },
+     {
+      "q": "Que faisait-il avant ?",
+      "opts": [
+       "il servait dans l'armée",
+       "il était déjà pêcheur",
+       "il était professeur"
+      ],
+      "km": {
+       "q": "ពីមុនគាត់ធ្វើអី?",
+       "opts": [
+        "ធ្វើទាហាន",
+        "ជាអ្នកនេសាទរួចហើយ",
+        "ជាគ្រូ"
+       ]
+      }
+     },
+     {
+      "q": "Pourquoi a-t-il changé de métier ?",
+      "opts": [
+       "il aime le fleuve et voulait une vie calme",
+       "il voulait gagner plus d'argent",
+       "toute sa famille habitait ici"
+      ],
+      "km": {
+       "q": "ហេតុអីគាត់ប្ដូរការងារ?",
+       "opts": [
+        "គាត់ស្រឡាញ់ទន្លេ ហើយចង់រស់នៅស្ងប់",
+        "គាត់ចង់រកលុយបានច្រើន",
+        "គ្រួសារគាត់ទាំងអស់រស់នៅទីនេះ"
+       ]
+      }
+     }
+    ]
+   },
+   "items": [
+    {
+     "t": "p",
+     "pairs": [
+      [
+       "ចូលនិវត្តន៍",
+       "prendre sa retraite"
+      ],
+      [
+       "បើកហាង",
+       "ouvrir une boutique"
+      ],
+      [
+       "ម្ចាស់ហាង",
+       "commerçant(e)"
+      ],
+      [
+       "ស្រឡាញ់គ្នា",
+       "s'aimer"
+      ],
+      [
+       "គម្រោង",
+       "un projet"
+      ],
+      [
+       "ជោគជ័យ",
+       "réussir, le succès"
+      ]
+     ]
+    },
+    {
+     "t": "l",
+     "say": "ខ្ញុំរៀបការឆ្នាំ២០២០ ហើយរើមកនៅកំពង់ចាម",
+     "q": "Où est-il venu habiter ?",
+     "opts": [
+      "à Kampong Cham",
+      "à Kampot",
+      "à Kep"
+     ],
+     "a": "à Kampong Cham",
+     "km": {
+      "q": "គាត់រើមកនៅឯណា?",
+      "opts": [
+       "កំពង់ចាម",
+       "កំពត",
+       "កែប"
+      ],
+      "a": "កំពង់ចាម"
+     }
+    },
+    {
+     "t": "l",
+     "say": "ម្ដាយខ្ញុំចូលនិវត្តន៍ហើយ ឥឡូវគាត់ដាំផ្កានៅផ្ទះ",
+     "q": "Que fait sa mère maintenant ?",
+     "opts": [
+      "elle cultive des fleurs",
+      "elle travaille à l'hôpital",
+      "elle ouvre une boutique"
+     ],
+     "a": "elle cultive des fleurs",
+     "km": {
+      "q": "ឥឡូវម្ដាយរបស់គាត់ធ្វើអី?",
+      "opts": [
+       "ដាំផ្កា",
+       "ធ្វើការនៅមន្ទីរពេទ្យ",
+       "បើកហាង"
+      ],
+      "a": "ដាំផ្កា"
+     }
+    },
+    {
+     "t": "dlg",
+     "npc": {
+      "A": "Sergente Hilda Rochefer",
+      "H": "Guetteuse Lune-Grise"
+     },
+     "v": "f",
+     "line": "ឥឡូវបងធ្វើអីដែរ?",
+     "fr": "Et maintenant, qu'est-ce que tu fais ?",
+     "opts": [
+      "ខ្ញុំបើកហាងនំនៅផ្សារ",
+      "ពីមុនខ្ញុំជាទាហាន",
+      "តាំងពីខែមុន"
+     ],
+     "a": "ខ្ញុំបើកហាងនំនៅផ្សារ"
+    },
+    {
+     "t": "c",
+     "q": "« Il a pris sa retraite l'année dernière. »",
+     "opts": [
+      "គាត់ចូលនិវត្តន៍ឆ្នាំមុន",
+      "គាត់ចូលនិវត្តន៍ឆ្នាំក្រោយ",
+      "គាត់ចាប់ផ្ដើមធ្វើការឆ្នាំមុន"
+     ],
+     "a": "គាត់ចូលនិវត្តន៍ឆ្នាំមុន",
+     "km": {
+      "q": "គាត់អាយុហុកសិបឆ្នាំ។ ឆ្នាំមុន គាត់ឈប់ធ្វើការជារៀងរហូត។ តើត្រូវនិយាយថាម៉េច?"
+     }
+    },
+    {
+     "t": "c",
+     "q": "« Sa boutique a du succès. »",
+     "opts": [
+      "ហាងរបស់គាត់ជោគជ័យ",
+      "ហាងរបស់គាត់បិទហើយ",
+      "គាត់ចង់បើកហាង"
+     ],
+     "a": "ហាងរបស់គាត់ជោគជ័យ",
+     "km": {
+      "q": "ហាងរបស់គាត់មានភ្ញៀវច្រើន ហើយលក់ដាច់ណាស់។ តើត្រូវនិយាយថាម៉េច?"
+     }
+    },
+    {
+     "t": "g",
+     "q": "គាត់ធ្វើជាម្ចាស់ហាង___ឆ្នាំ២០២៥មក",
+     "fr": "Elle est commerçante depuis 2025.",
+     "opts": [
+      "តាំងពី",
+      "ហើយ",
+      "ពីមុន"
+     ],
+     "a": "តាំងពី"
+    },
+    {
+     "t": "o",
+     "fr": "Ils s'aiment depuis dix ans.",
+     "words": [
+      "ពួកគេ",
+      "ស្រឡាញ់គ្នា",
+      "ដប់ឆ្នាំ",
+      "ហើយ"
+     ],
+     "km": {
+      "fr": "ពួកគេស្រឡាញ់គ្នាយូរប៉ុណ្ណាហើយ?"
+     }
+    },
+    {
+     "t": "t",
+     "q": "Écris « un projet » en khmer.",
+     "a": [
+      "គម្រោង"
+     ],
+     "km": {
+      "q": "បំពេញ៖ ខ្ញុំមាន___ថ្មី៖ ឆ្នាំក្រោយ ខ្ញុំបើកហាង"
+     }
+    },
+    {
+     "t": "d",
+     "say": "ឥឡូវខ្ញុំជាម្ចាស់ហាង"
+    }
+   ],
+   "exam": [
+    {
+     "t": "l",
+     "say": "ពីមុនខ្ញុំជាពេទ្យនៅភ្នំពេញ ឥឡូវខ្ញុំជាកសិករនៅតាកែវ",
+     "q": "Que fait-il maintenant ?",
+     "opts": [
+      "il est agriculteur à Takeo",
+      "il est médecin à Takeo",
+      "il est agriculteur à Phnom Penh"
+     ],
+     "a": "il est agriculteur à Takeo",
+     "km": {
+      "q": "ឥឡូវគាត់ធ្វើអី?",
+      "opts": [
+       "កសិករនៅតាកែវ",
+       "ពេទ្យនៅតាកែវ",
+       "កសិករនៅភ្នំពេញ"
+      ],
+      "a": "កសិករនៅតាកែវ"
+     }
+    },
+    {
+     "t": "dlg",
+     "npc": {
+      "A": "Sergente Hilda Rochefer",
+      "H": "Guetteuse Lune-Grise"
+     },
+     "v": "f",
+     "line": "បងរៀបការយូរហើយឬនៅ?",
+     "fr": "Ça fait longtemps que tu es marié ?",
+     "opts": [
+      "ដប់ឆ្នាំហើយ",
+      "តាំងពីស្អែក",
+      "ខ្ញុំបើកហាង"
+     ],
+     "a": "ដប់ឆ្នាំហើយ"
+    },
+    {
+     "t": "c",
+     "q": "« Mon projet : ouvrir une boutique. »",
+     "opts": [
+      "គម្រោងរបស់ខ្ញុំ គឺបើកហាង",
+      "ខ្ញុំជាម្ចាស់ហាង",
+      "ខ្ញុំលែងបើកហាងហើយ"
+     ],
+     "a": "គម្រោងរបស់ខ្ញុំ គឺបើកហាង",
+     "km": {
+      "q": "អ្នកមិនទាន់មានហាងទេ ប៉ុន្តែអ្នកចង់បើកហាងនៅឆ្នាំក្រោយ។ តើត្រូវនិយាយថាម៉េច?"
+     }
+    },
+    {
+     "t": "g",
+     "q": "ខ្ញុំ___ធ្វើការ ព្រោះខ្ញុំចាស់ហើយ",
+     "fr": "J'arrête de travailler, parce que je suis vieux.",
+     "opts": [
+      "ឈប់",
+      "ចាប់ផ្ដើម",
+      "ក្លាយជា"
+     ],
+     "a": "ឈប់"
+    },
+    {
+     "t": "o",
+     "fr": "Ma grand-mère habite avec nous depuis 2024.",
+     "words": [
+      "យាយខ្ញុំ",
+      "រស់នៅជាមួយយើង",
+      "តាំងពីឆ្នាំ២០២៤",
+      "មក"
+     ],
+     "km": {
+      "fr": "យាយបងរស់នៅជាមួយអ្នកណា? តាំងពីពេលណា?"
+     }
+    },
+    {
+     "t": "t",
+     "q": "Écris « prendre sa retraite » en khmer.",
+     "a": [
+      "ចូលនិវត្តន៍"
+     ],
+     "km": {
+      "q": "សរសេរពាក្យ៖ ឈប់ធ្វើការ ព្រោះចាស់ហើយ"
+     }
+    },
+    {
+     "t": "l",
+     "say": "យើងរើផ្ទះ ព្រោះប្ដីខ្ញុំមានការងារថ្មីនៅសៀមរាប",
+     "q": "Pourquoi ont-ils déménagé ?",
+     "opts": [
+      "son mari a un nouveau travail",
+      "ils se sont mariés",
+      "elle est devenue médecin"
+     ],
+     "a": "son mari a un nouveau travail",
+     "km": {
+      "q": "ហេតុអីបានជាពួកគេរើផ្ទះ?",
+      "opts": [
+       "ប្ដីរបស់គាត់មានការងារថ្មី",
+       "ពួកគេទើបរៀបការ",
+       "គាត់ក្លាយជាពេទ្យ"
+      ],
+      "a": "ប្ដីរបស់គាត់មានការងារថ្មី"
+     }
+    },
+    {
+     "t": "c",
+     "q": "« ouvrir une boutique »",
+     "opts": [
+      "បើកហាង",
+      "បិទហាង",
+      "ម្ចាស់ហាង"
+     ],
+     "a": "បើកហាង",
+     "km": {
+      "q": "ចាប់ផ្ដើមលក់ឥវ៉ាន់នៅកន្លែងថ្មីរបស់ខ្លួន៖"
+     }
+    },
+    {
+     "t": "g",
+     "q": "ឪពុកម្ដាយខ្ញុំ___សាមសិបឆ្នាំហើយ",
+     "fr": "Mes parents s'aiment depuis trente ans.",
+     "opts": [
+      "ស្រឡាញ់គ្នា",
+      "ចូលនិវត្តន៍",
+      "បើកហាង"
+     ],
+     "a": "ស្រឡាញ់គ្នា"
+    },
+    {
+     "t": "l",
+     "say": "គម្រោងរបស់គាត់ជោគជ័យ ឥឡូវគាត់មានហាងបី",
+     "q": "Combien de boutiques a-t-il maintenant ?",
+     "opts": [
+      "trois",
+      "deux",
+      "une"
+     ],
+     "a": "trois",
+     "km": {
+      "q": "ឥឡូវគាត់មានហាងប៉ុន្មាន?",
+      "opts": [
+       "បី",
+       "ពីរ",
+       "មួយ"
+      ],
+      "a": "បី"
+     }
+    }
+   ]
+  }
+ ],
+ "km": {
+  "title": "ជីវិតថ្មី",
+  "intro": {
+   "A": "គ្រួសារខ្លះមកពី Hurlevent មករស់នៅក្បែរ Marais des Chagrins។ ពួកគេចង់ចាប់ផ្ដើមជីវិតថ្មី។ នៅក្រោមវាលភក់ មានប្រាសាទ Atal'Hakkar។",
+   "H": "នៅ Désolace ភូមិ Proie-de-l'Ombre ទទួលមនុស្សដែលចង់ចាប់ផ្ដើមជីវិតថ្មី៖ អតីតទាហាន អ្នកនេសាទ គ្រួសារ Tauren។ នៅខាងត្បូង មានគុហា Maraudon។"
+  }
+ }
+}

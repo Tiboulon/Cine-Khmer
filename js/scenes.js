@@ -154,4 +154,5 @@ const bureau = () => tourne('L\'avalanche', 'affiche', async S => {
   await touche(S, { qui: 'Le chef réclame :', aide: 'Vite, mais sans panique : si la pile tombe, on la ramasse.', R, bien: async z => { clearTimeout(t); j++; b.style.transition = 'none'; b.style.width = '100%'; S.geste(z, 'saute'); } }); clearTimeout(t); j++;
   await S.bilan('Dix-sept heures !', S.rates ? 'Le bureau est sous la neige. Le chef parle de « bonne ambiance ».' : 'La pile tient encore. Le chef aussi. On va peut-être t\'augmenter. Non.');
 });
+export { tourne, touche, tirage, mot, dit, HP };
 export const ACTIONS = { casting, photo, panier, pluie, horloge, lampe, soin, safari, bureau };

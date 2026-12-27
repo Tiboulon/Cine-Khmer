@@ -1,7 +1,7 @@
 // Le relief : chaque image du jeu a été calculée avec sa carte de profondeur. Ici, elles s'animent : la caméra respire,
 // les lampes scintillent, la poussière flotte dans la lumière, la pluie tombe. Sans WebGL, ou en mode calme, l'image reste fixe.
 const calme = () => matchMedia('(prefers-reduced-motion:reduce)').matches;
-const PLUIE = /f5_[56]|affiche05|festfilm/, VS = 'attribute vec2 a;varying vec2 v;void main(){v=a*.5+.5;v.y=1.-v.y;gl_Position=vec4(a,0.,1.);}';
+const PLUIE = /f5_[56]|affiche05|festfilm|f22_5|f28_4|f30_4/, VS = 'attribute vec2 a;varying vec2 v;void main(){v=a*.5+.5;v.y=1.-v.y;gl_Position=vec4(a,0.,1.);}';
 const FS = `precision mediump float;varying vec2 v;uniform sampler2D im,pf;uniform vec2 c,d,ec;uniform float t,zo,pl;
 float h(float n){return fract(sin(n*12.9898)*43758.5453);}
 void main(){vec2 u=(v-.5)*c*zo+.5,p=u;for(int i=0;i<9;i++){p=u+d*(texture2D(pf,p).r-.42);}
