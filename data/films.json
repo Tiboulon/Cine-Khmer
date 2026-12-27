@@ -1,0 +1,15 @@
+[
+ {"u":"a1-00"},{"u":"a1-01"},{"u":"a1-02"},{"u":"a1-03"},
+ {"u":"a1-04","code":"A1-4","titre":"Tuk-tuk en fuite","genre":"Poursuite","affiche":"affiche04","img":"f4_",
+  "pitch":"Dara conduit un tuk-tuk. Ce soir, une cliente monte avec une lourde boîte en métal, et une moto noire les suit.",
+  "scenes":[
+   {"q":"q1","t":"Une cliente pressée","r":"« La banque, vite ! » Mealea serre une boîte en métal contre elle. Dara connaît toute la ville. Encore faut-il se comprendre.","sert":"Demander où se trouve un lieu.","m":"dara","f":"mealea"},
+   {"q":"q2","t":"Semez-le !","r":"Une moto noire apparaît dans le rétroviseur. Mealea crie les directions, Dara tourne le guidon.","sert":"Comprendre et donner un itinéraire.","m":"client","f":"mealea","action":"tuktuk"},
+   {"q":"q3","t":"La panne","r":"Le tuk-tuk tousse, fume et s'arrête. Moto, vélo, bus : tout est bon pour continuer.","sert":"Dire comment on se déplace, négocier une course.","m":"dara","f":"mealea"},
+   {"q":"q4","t":"Tous les soirs, la même moto","r":"Au café, les habitués voient tout. Cette moto noire, elle passe à quelle heure ? Souvent ? Jamais ?","sert":"Dire à quelle fréquence on fait les choses.","m":"habitue","f":"vendeuse"},
+   {"q":"q5","t":"Le prix de la boîte","r":"L'homme en noir ouvre une valise pleine de billets. Combien de riels pour une vieille boîte ?","sert":"Lire, dire et comprendre les grands nombres.","m":"noir","f":"cliente"}],
+  "fin":{"t":"Dans la boîte","r":"Mealea soulève le couvercle. Une bobine de film, intacte. Au fond de la salle, un vieil homme enlève ses lunettes. « Je croyais que cette copie n'existait plus. »"},
+  "projection":[["1",["សុំទោស ធនាគារនៅឯណា?","m","Excusez-moi, où est la banque ?"]],["2",["បត់ឆ្វេង","m","Tourne à gauche !"]],["2",["បត់ស្ដាំ","m","Tourne à droite !"]],["3",["បងជិះតុកតុកទេ?","m","Tu prends un tuk-tuk ?"]],["4",["រាល់ថ្ងៃ","f","Tous les jours."]],["5",["ថ្លៃពេក!","f","C'est trop cher !"]],["6",["គេថាកុននេះល្អណាស់","f","On dit que ce film est très bien."]]]},
+ {"u":"a1-05"},{"u":"a1-06"},{"u":"a1-07"},{"u":"a1-08"},{"u":"a1-09"},{"u":"a1-10"},
+ {"u":"a2-01"},{"u":"a2-02"},{"u":"a2-03"},{"u":"a2-04"},{"u":"a2-05"},{"u":"a2-06"},{"u":"a2-07"},{"u":"a2-08"},{"u":"a2-09"},{"u":"a2-10"},{"u":"a2-11"},{"u":"a2-12"}
+]
