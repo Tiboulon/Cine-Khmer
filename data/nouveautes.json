@@ -1,4 +1,5 @@
 [
+ {"v": "0.9.1", "d": "28 décembre 2026", "l": ["Une bulle « Un mot ? » sur tous les écrans : dis ce qui coince, ce qui sonne faux ou ce que tu adores, sans quitter le jeu. Elle se glisse où tu veux."]},
  {"v": "0.9.0", "d": "28 décembre 2026", "l": ["La cabine de doublage : après trois films, tu écris les répliques en khmer et tu les dis sur la bande rythmo. Le film repasse ensuite avec ta voix.", "L'interview : une journaliste te pose une question par film, et tu réponds pour de vrai. Tes réponses restent dans ton livre de presse.", "Le micro est facultatif, et tes prises ne quittent jamais ton téléphone.", "Les bobines perdues : après l'acte 2, douze films inventés des années 60 à restaurer. Un bain, un coup de chiffon, et le son revient.", "Un film doublé attire un spectateur de plus. Un film restauré augmente le prix de tous tes billets.", "174 exemples de grammaire qui restaient muets ont maintenant une voix.", "Le générique gagne deux chapitres : Doublage, et Restauration, hors compétition."]},
  {
   "v": "0.8.1",
@@ -106,7 +107,7 @@
   "v": "0.1.0",
   "d": "27 décembre 2026",
   "l": [
-   "Première version d'essai : le film « Tuk-tuk en fuite », la salle, la séance du soir."
+   "Première version : le film « Tuk-tuk en fuite », la salle, la séance du soir."
   ]
  }
 ]
