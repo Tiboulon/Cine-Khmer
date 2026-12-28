@@ -18,9 +18,9 @@ export const jour = () => new Date().toLocaleDateString('fr-CA');
 export const prononce = () => E.opts.version !== 'vo';
 // Le prestige : ce que vaut ton cinéma. Il décide de la façade.
 export const PRIX = { bois: 0, velours: 120000, or: 600000 };
-export const OBJETS = { plante: ['Grande plante', 12000, 4], lampe: ['Lampadaire', 18000, 5], banc: ['Banc et coussin', 26000, 6], pancarte: ['Affiche sur pied', 32000, 7], mais: ['Machine à maïs', 48000, 10], camera: ['Caméra d\'époque', 64000, 12], juke: ['Juke-box', 90000, 15], trophee: ['Romdoul d\'or', 0, 22], cerfvolant: ['Le cerf-volant', 0, 30] };
+export const OBJETS = { plante: ['Grande plante', 12000, 4], lampe: ['Lampadaire', 18000, 5], banc: ['Banc et coussin', 26000, 6], pancarte: ['Affiche sur pied', 32000, 7], mais: ['Machine à maïs', 48000, 10], camera: ['Caméra d\'époque', 64000, 12], juke: ['Juke-box', 90000, 15], trophee: ['Romdoul d\'or', 0, 22], cerfvolant: ['Le cerf-volant', 0, 30], singe: ['Cabotin Ier', 0, 20] };
 export const etoiles = () => Object.values(E.scenes).reduce((s, x) => s + x.e, 0);
-export const prestige = () => etoiles() * 2 + Object.keys(E.avp).length * 20 + (E.exam?.admis ? 40 : 0) + (E.exam2?.admis ? 40 : 0) + (E.murs || 0) * 20 + ({ bois: 0, velours: 14, or: 34 })[E.salle.siege] + E.salle.obj.reduce((s, o) => s + (OBJETS[o.k]?.[2] || 0), 0);
+export const prestige = () => etoiles() * 2 + Object.keys(E.avp).length * 20 + (E.exam?.admis ? 40 : 0) + (E.exam2?.admis ? 40 : 0) + (E.murs || 0) * 20 + (E.memT || 0) * 20 + ({ bois: 0, velours: 14, or: 34 })[E.salle.siege] + E.salle.obj.reduce((s, o) => s + (OBJETS[o.k]?.[2] || 0), 0);
 export const MURS = ['Le toit', 'La façade', 'La salle', 'La cabine', 'Le terrain'], PRIX_MUR = 300000;
 export const PALIERS = [0, 0, 20, 110, 270, 480, 900];      // façade 1 à 6 : le drap blanc devient une salle à la première avant-première
 export const etage = () => { let n = 1; PALIERS.forEach((p, i) => { if (i && prestige() >= p) n = i; }); return Math.max(n, E.etage || 1); };
