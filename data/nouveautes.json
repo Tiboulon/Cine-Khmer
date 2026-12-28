@@ -1,5 +1,17 @@
 [
  {
+  "v": "0.6.0",
+  "d": "28 décembre 2026",
+  "l": [
+   "Le jeu s'ouvre deux à trois fois plus vite, et depuis ton téléphone : plus besoin d'attendre Internet.",
+   "Plus de ralentissements : les images animées demandent beaucoup moins de travail au téléphone. Tu peux aussi les couper dans Options.",
+   "Une voix déjà entendue rejoue tout de suite, même sans réseau. Dans Options, « Voix hors connexion » garde toutes celles de tes films.",
+   "Les mises à jour ne téléchargent que ce qui a changé. Un bandeau te propose de les installer.",
+   "La Cinémathèque ne demande plus que douze mots par jour, les plus pressés.",
+   "L'argent est mieux dosé : les murs du cinéma se gagnent au fil de l'acte 2, et la salle se vide si tu relances trop de séances le même soir."
+  ]
+ },
+ {
   "v": "0.5.1",
   "d": "28 décembre 2026",
   "l": [

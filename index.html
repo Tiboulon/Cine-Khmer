@@ -5,10 +5,32 @@
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>Ciné Khmer</title>
 <meta name="description" content="Apprendre le khmer en faisant vivre un cinéma de Phnom Penh.">
-<link rel="manifest" href="manifest.webmanifest"><link rel="icon" href="icons/icone-192.png"><link rel="apple-touch-icon" href="icons/icone-180.png">
 <meta name="theme-color" content="#1b0811"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Ciné Khmer"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
-<link rel="stylesheet" href="css/cine.css">
+<style>html{background:#1b0811}body{margin:0}.boot{min-height:100vh;min-height:100dvh;display:grid;place-content:center;justify-items:center;gap:20px;color:#dcb0b0;font:500 14px/1.5 system-ui,sans-serif;text-align:center;background:radial-gradient(circle at 50% 40%,#7e0b22,#1b0811 70%)}.boot div{width:200px;height:8px;border-radius:6px;background:#12050b;overflow:hidden}.boot i{display:block;height:100%;border-radius:6px;background:#ffc53a;transform-origin:0 0;transform:scaleX(.05);transition:transform .35s}.boot small{min-height:3em;max-width:270px}</style>
+<script>
+// Le jeu tient en trois fichiers : dist/app.css, dist/app.js et dist/data.json (faits par outils/publier.py dans l'atelier).
+var JEU = { build: 'd26f9d0510b5', poids: 1416680, recu: 0 };
+(function () {
+  var sw = navigator.serviceWorker, vu = 0, m; try { vu = +sessionStorage.majFaite || 0; } catch (e) { }
+  // une mise à jour téléchargée la dernière fois attend : on la met en place tout de suite, avant d'ouvrir le jeu
+  if (sw && Date.now() - vu > 60000) sw.getRegistration().then(function (r) { if (!r || !r.waiting || !sw.controller || JEU.ouvert) return; sw.addEventListener('controllerchange', function () { try { sessionStorage.majFaite = Date.now(); } catch (e) { } location.reload(); }, { once: true }); r.waiting.postMessage('go'); }).catch(function () { });
+  // les données partent en même temps que le code ; on compte les octets reçus pour la barre
+  JEU.donnees = fetch('dist/data.json').then(function (r) {
+    if (!r.ok) throw new Error(r.status); if (sw && sw.controller || !r.body) return r.json();
+    var rd = r.body.getReader(), L = [], pas = function (x) { if (x.done) return new Blob(L).text().then(JSON.parse); L.push(x.value); JEU.recu += x.value.length; return rd.read().then(pas); }; return rd.read().then(pas);
+  }); JEU.donnees.catch(function () { });
+  // le style ne retient pas le premier affichage
+  JEU.style = new Promise(function (r) { document.addEventListener('DOMContentLoaded', function () { var s = document.getElementById('style'), va = function () { s.media = 'all'; r(); }; if (s.sheet) va(); else s.onload = s.onerror = va; }); });
+  // la façade du joueur aussi : c'est la première image qu'il verra
+  try { m = /"etage":(\d)/.exec(localStorage['cine-khmer-1'] || ''); } catch (e) { } var l = document.createElement('link'); l.rel = 'preload'; l.as = 'image'; l.href = 'img/facade' + (m ? m[1] : 1) + '.webp'; document.head.appendChild(l);
+})();
+</script>
+<link rel="preload" as="image" href="img/logo.webp"><link rel="modulepreload" href="dist/app.js"><link rel="stylesheet" href="dist/app.css" media="print" id="style">
+<link rel="manifest" href="manifest.webmanifest"><link rel="icon" href="icons/icone-192.png"><link rel="apple-touch-icon" href="icons/icone-180.png">
 </head>
-<body><div id="app"><div style="min-height:100dvh;display:grid;place-content:center;justify-items:center;background:radial-gradient(circle at 50% 40%,#7e0b22,#1b0811 70%)"><img src="img/logo.webp" width="320" height="176" alt="Ciné Khmer"></div></div>
-<script type="module" src="js/main.js"></script></body>
+<body><div id="app"><div class="boot" role="status"><img src="img/logo.webp" width="320" height="176" alt="Ciné Khmer"><div><i id="bt"></i></div><small id="bs"></small></div></div>
+<script>
+(function () { var t0 = Date.now(), id = setInterval(function () { var b = document.getElementById('bt'); if (!b) return clearInterval(id); b.style.transform = 'scaleX(' + Math.min(.97, .05 + Math.min(.3, (Date.now() - t0) / 6000) + Math.min(1, JEU.recu / JEU.poids) * .62) + ')'; if (Date.now() - t0 > 5000) document.getElementById('bs').textContent = 'La première fois, le jeu se télécharge. Ensuite, il s\'ouvrira tout de suite.'; }, 200); })();
+</script>
+<script type="module" src="dist/app.js" onerror="var s=document.getElementById('bs');if(s)s.textContent='Le chargement a échoué. Vérifie ta connexion, puis recharge la page.'"></script></body>
 </html>
