@@ -69,14 +69,14 @@ export function seance(n = SEANCE, libre = false) {
 const quand = d => { const n = d - jourN(); return n <= 0 ? 'à raviver' : n === 1 ? 'revient demain' : n < 14 ? `revient dans ${n} jours` : n < 60 ? `revient dans ${Math.round(n / 7)} semaines` : `revient dans ${Math.round(n / 30)} mois`; };
 const s_ = n => n > 1 ? 's' : '';
 export function jouer({ libre = false, retour }) {
-  const items = seance(SEANCE, libre), avant = Object.fromEntries(items.map(x => [x.mem, lire(x.mem)[0]])); let im = null;
+  const items = seance(SEANCE, libre), avant = Object.fromEntries(items.map(x => [x.mem, lire(x.mem)])); let im = null;
   questions({ items, cls: 'memo', troupe: ['lokta', 'mealea', 'yeay', 'dara'], haut: '<div class="restau"><img alt=""><i></i></div>', quitter: 'Les mots déjà ravivés le restent.', annule: retour,
     surQuestion(it, P) { const w = BY.get(it.mem), b = $('.restau', P.in); b.className = 'restau e' + lire(w.k)[0]; im = $('img', b); im.src = `img/${w.f.img}${w.i + 1}.webp`; },
     surReponse(ok, P) { $('.restau', P.in)?.classList.add(ok ? 'net' : 'brule'); },
     fin({ juste, total }) {
-      const R = items.map(x => [BY.get(x.mem), avant[x.mem], ...lire(x.mem)]), mieux = R.filter(r => r[2] > r[1]).length, pel = libre && !mieux ? 4 : 6 + mieux * 2, ri = juste * 500, sol = solides(); let monte = null;
+      const R = items.map(x => [BY.get(x.mem), avant[x.mem], ...lire(x.mem)]), mieux = R.filter(r => r[2] > r[1][0] || (r[2] === 5 && r[3] > r[1][1])).length, pel = libre && !mieux ? 4 : 6 + mieux * 2, ri = juste * 500, sol = solides(); let monte = null;
       while ((E.memT || 0) < RANGS.length && sol >= RANGS[E.memT || 0][0]) { monte = RANGS[E.memT || 0]; E.memT = (E.memT || 0) + 1; E.riels += CADEAU; } E.pel += pel; E.riels += ri; sauver();
-      const P = plein(`<div class="ouv">${vue('cinematheque')}</div><div class="ouvt center" style="margin-top:-44px"><h2>${mieux ? `${mieux} mot${s_(mieux)} ravivé${s_(mieux)}` : 'Belle séance'}</h2><p class="muted">${juste} bonne${s_(juste)} réponse${s_(juste)} sur ${total}.</p>${monte ? `<div class="prime">${ic('etoile', 34)}Nouveau rang : <b>${monte[1]}</b>, ${monte[0]} mots solides. +${riel(CADEAU)}, +20 de prestige.</div>` : ''}<div class="gains" style="grid-template-columns:1fr 1fr"><div>${ic('bobine', 52)}<span data-cp>+0 m</span></div><div>${ic('riel', 52)}+${riel(ri)}</div></div><div class="photos">${R.map(([w, a, s, d]) => photo(w, s, d, true)).join('')}</div><button class="btn block" style="margin-top:16px">Continuer</button></div>`);
+      const P = plein(`<div class="ouv">${vue('cinematheque')}</div><div class="ouvt center" style="margin-top:-44px"><h2>${mieux ? `${mieux} mot${s_(mieux)} ravivé${s_(mieux)}` : 'Belle séance'}</h2><p class="muted">${juste} bonne${s_(juste)} réponse${s_(juste)} sur ${total}.</p>${monte ? `<div class="prime">${ic('etoile', 34)}<span>Nouveau rang : <b>${monte[1]}</b><br>${monte[0]} mots solides, +${riel(CADEAU)}, +20 de prestige</span></div>` : ''}<div class="gains" style="grid-template-columns:1fr 1fr"><div>${ic('bobine', 52)}<span data-cp>+0 m</span></div><div>${ic('riel', 52)}+${riel(ri)}</div></div><div class="photos">${R.map(([w, a, s, d]) => photo(w, s, d, true)).join('')}</div><button class="btn block" style="margin-top:16px">Continuer</button></div>`);
       sfx(monte ? 'epic' : 'win'); if (mieux) confettis(monte ? 120 : 45); setTimeout(() => compte($('[data-cp]', P.in), 0, pel, x => `+${Math.round(x)} m`, 800), 600); ecouteurs(P.in); $('.btn', P.in).onclick = () => { P.ferme(); retour(); };
     } });
 }
