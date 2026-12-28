@@ -1,5 +1,14 @@
 [
  {
+  "v": "0.8.1",
+  "d": "28 décembre 2026",
+  "l": [
+   "Le chiffre rouge de l'onglet Salle s'explique : en haut de la Salle, la liste « À faire ici » dit ce qui t'attend, une ligne par chose, avec un bouton qui t'y mène.",
+   "Dans l'Équipe et les Travaux, le poste libre et l'équipement que tu peux payer portent la même couleur rouge.",
+   "Le générique nomme tes nouvelles réussites, et les marque « Nouveau » dans les chapitres."
+  ]
+ },
+ {
   "v": "0.8.0",
   "d": "28 décembre 2026",
   "l": [
