@@ -1,0 +1,1555 @@
+{
+ "gouts": {
+  "rire": "Rire",
+  "coeur": "Émotion",
+  "frisson": "Frisson",
+  "aventure": "Aventure",
+  "vrai": "Vraie vie"
+ },
+ "films": {
+  "a1-00": [
+   "vrai"
+  ],
+  "a1-01": [
+   "rire",
+   "vrai"
+  ],
+  "a1-02": [
+   "coeur",
+   "rire"
+  ],
+  "a1-03": [
+   "rire"
+  ],
+  "a1-04": [
+   "aventure",
+   "frisson"
+  ],
+  "a1-05": [
+   "coeur"
+  ],
+  "a1-06": [
+   "rire"
+  ],
+  "a1-07": [
+   "frisson"
+  ],
+  "a1-08": [
+   "aventure"
+  ],
+  "a1-09": [
+   "aventure",
+   "vrai"
+  ],
+  "a1-10": [
+   "rire",
+   "vrai"
+  ],
+  "a2-01": [
+   "coeur",
+   "vrai"
+  ],
+  "a2-02": [
+   "coeur"
+  ],
+  "a2-03": [
+   "rire"
+  ],
+  "a2-04": [
+   "frisson",
+   "rire"
+  ],
+  "a2-05": [
+   "aventure"
+  ],
+  "a2-06": [
+   "frisson"
+  ],
+  "a2-07": [
+   "coeur",
+   "frisson"
+  ],
+  "a2-08": [
+   "vrai",
+   "rire"
+  ],
+  "a2-09": [
+   "aventure"
+  ],
+  "a2-10": [
+   "aventure"
+  ],
+  "a2-11": [
+   "aventure",
+   "coeur"
+  ],
+  "a2-12": [
+   "vrai",
+   "coeur"
+  ]
+ },
+ "apports": [
+  {
+   "u": "a1-00",
+   "id": "portes",
+   "t": "Les portes ouvrent",
+   "indice": "Une vieille clé, et derrière, quinze fauteuils.",
+   "r": "Ton film est prêt, le quartier attend. Chaque soir, choisis un film et tiens le guichet : les clients te parlent avec les mots de tes scènes.",
+   "img": "facade2",
+   "ou": "Salle, « Ouvrir les portes »",
+   "rec": [
+    "dara",
+    "mealea"
+   ]
+  },
+  {
+   "u": "a1-01",
+   "id": "equipe",
+   "t": "L'équipe",
+   "indice": "Des gens qui savent dire leur nom. Et peut-être vendre un billet.",
+   "r": "Tes acteurs travaillent aussi au cinéma. Donne un poste à chacun : ceux qui sont doués font gagner plus.",
+   "img": "f1_2",
+   "ou": "Salle, Équipe",
+   "rec": [
+    "sela"
+   ]
+  },
+  {
+   "u": "a1-02",
+   "id": "envies",
+   "t": "Les envies du public",
+   "indice": "Des familles entières, et chacun son avis.",
+   "r": "Le public change tous les soirs. Regarde qui vient, et projette ce qui lui plaît : un public content amène ses voisins.",
+   "img": "f2_2",
+   "ou": "Salle, Programme",
+   "rec": [
+    "bopha"
+   ]
+  },
+  {
+   "u": "a1-03",
+   "id": "bar",
+   "t": "Le bar",
+   "indice": "Ça sent le café, la mangue et la bonne affaire.",
+   "r": "La marchande a quitté le marché pour ton cinéma. Pendant la soirée, écoute les commandes et prépare le plateau.",
+   "img": "f3_4",
+   "ou": "Salle, Travaux, Bar",
+   "rec": [
+    "ming"
+   ]
+  },
+  {
+   "u": "a1-04",
+   "id": "reclame",
+   "t": "La réclame",
+   "indice": "Un klaxon, un haut-parleur, et tout le boulevard est au courant.",
+   "r": "Le tuk-tuk de la poursuite fait maintenant le tour du quartier. Les travaux de réclame amènent des spectateurs.",
+   "img": "f4_2",
+   "ou": "Salle, Travaux, Réclame",
+   "rec": []
+  },
+  {
+   "u": "a1-05",
+   "id": "son",
+   "t": "Le son",
+   "indice": "La pluie, la robe, et enfin on entend la musique.",
+   "r": "Une comédie musicale sans enceintes, c'est dommage. Meilleur est le son, plus les billets rapportent.",
+   "img": "f5_5",
+   "ou": "Salle, Travaux, Son",
+   "rec": [
+    "srey"
+   ]
+  },
+  {
+   "u": "a1-06",
+   "id": "matinee",
+   "t": "La matinée",
+   "indice": "Une journée qui recommence. Toi aussi, tu pourrais recommencer.",
+   "r": "Le même jour deux fois : ton cinéma ouvre maintenant deux grandes soirées par jour.",
+   "img": "f6_1",
+   "ou": "Salle, « Ouvrir les portes »",
+   "rec": [
+    "sok"
+   ]
+  },
+  {
+   "u": "a1-07",
+   "id": "lampe",
+   "t": "L'ouvreuse",
+   "indice": "Une lampe de poche, et quelqu'un qui cherche sa place dans le noir.",
+   "r": "La lampe de la maison hantée sert à placer les gens. Pendant la soirée, on te dit où : devant, derrière, à gauche, à droite.",
+   "img": "f7_2",
+   "ou": "Pendant la soirée, et Travaux, Lumières",
+   "rec": []
+  },
+  {
+   "u": "a1-08",
+   "id": "air",
+   "t": "L'air frais",
+   "indice": "Le champion a chaud. Le public aussi.",
+   "r": "Des ventilateurs pour la salle. Un public au frais laisse de meilleurs pourboires.",
+   "img": "f8_5",
+   "ou": "Salle, Travaux, Air frais",
+   "rec": [
+    "coach"
+   ]
+  },
+  {
+   "u": "a1-09",
+   "id": "tournee",
+   "t": "Le ciné-van",
+   "indice": "Un van sans frein à main, et des villages sans cinéma.",
+   "r": "Envoie un de tes films en tournée. À son retour, comprends le message de l'équipe pour ouvrir la caisse.",
+   "img": "f9_2",
+   "ou": "Salle, Tournées",
+   "rec": []
+  },
+  {
+   "u": "a1-10",
+   "id": "semaine",
+   "t": "La caisse de la semaine",
+   "indice": "Du courrier, des dossiers, et une caisse au bout.",
+   "r": "Le carnet de Lok Ta compte tes commandes de la semaine. À sept, une grosse caisse arrive.",
+   "img": "f10_4",
+   "ou": "Salle, Carnet",
+   "rec": [
+    "noir"
+   ]
+  },
+  {
+   "u": "a2-01",
+   "id": "atelier",
+   "t": "L'atelier de Phal",
+   "indice": "Un menuisier, un tiroir, et des copeaux partout.",
+   "r": "Phal fait les travaux pour toi : ils coûtent 15 % de moins. Et le hall peut fleurir : deux objets nouveaux au décor.",
+   "img": "f21_2",
+   "ou": "Salle, Travaux et Décor",
+   "rec": [
+    "phal",
+    "chan"
+   ]
+  },
+  {
+   "u": "a2-02",
+   "id": "souvenirs",
+   "t": "Les films souvenirs",
+   "indice": "Une odeur d'orage. On croyait avoir oublié.",
+   "r": "Un film que personne n'a vu depuis une semaine redevient une envie : un cœur de plus.",
+   "img": "f22_2",
+   "ou": "Salle, Programme",
+   "rec": []
+  },
+  {
+   "u": "a2-03",
+   "id": "meubles",
+   "t": "Comme à la maison",
+   "indice": "Sept étages, un canapé, et beaucoup de courage.",
+   "r": "Deux meubles nouveaux au décor, et l'air frais passe au niveau 2.",
+   "img": "f23_3",
+   "ou": "Salle, Décor et Travaux",
+   "rec": [
+    "tola"
+   ]
+  },
+  {
+   "u": "a2-04",
+   "id": "jumeaux",
+   "t": "Le doublé",
+   "indice": "Deux fois le même visage. Lequel travaille ?",
+   "r": "Kim et Kom ont prouvé que deux valent mieux qu'un : chaque poste accueille maintenant deux personnes.",
+   "img": "f24_2",
+   "ou": "Salle, Équipe",
+   "rec": [
+    "kim",
+    "kom"
+   ]
+  },
+  {
+   "u": "a2-05",
+   "id": "laser",
+   "t": "Le projecteur du futur",
+   "indice": "Un ventilateur, du carton, et une lumière venue de l'an 2100.",
+   "r": "Le projecteur monte au niveau 3. Et Chenda lit demain dans sa boule : elle t'annonce le public de la soirée suivante.",
+   "img": "f25_5",
+   "ou": "Salle, Travaux, Projecteur",
+   "rec": [
+    "chenda"
+   ]
+  },
+  {
+   "u": "a2-06",
+   "id": "carte",
+   "t": "La grande carte",
+   "indice": "Ça sent bon. Cette fois, rien ne brûle.",
+   "r": "Le bar passe au niveau 3 : des plateaux plus grands, à retenir à l'oreille, et payés le prix fort.",
+   "img": "f26_5",
+   "ou": "Salle, Travaux, Bar",
+   "rec": []
+  },
+  {
+   "u": "a2-07",
+   "id": "infirmerie",
+   "t": "La trousse",
+   "indice": "Un pansement pour les soirs qui dérapent.",
+   "r": "La docteure soigne ta première erreur de la soirée : elle ne compte pas.",
+   "img": "f27_1",
+   "ou": "Pendant la soirée",
+   "rec": [
+    "doc"
+   ]
+  },
+  {
+   "u": "a2-08",
+   "id": "journal",
+   "t": "Passage au journal",
+   "indice": "« Il paraît que… » Cette fois, c'est toi qui lances la rumeur.",
+   "r": "Bopha annonce ton film à la télé : une fois par jour, tu choisis toi-même le public de la soirée.",
+   "img": "f28_4",
+   "ou": "Avant la soirée",
+   "rec": []
+  },
+  {
+   "u": "a2-09",
+   "id": "tri",
+   "t": "Rien ne se perd",
+   "indice": "Un super-héros qui trie. Même les chutes de film.",
+   "r": "Capitaine Krama recycle tes chutes : un tiers de la pellicule revient après chaque séance.",
+   "img": "f29_2",
+   "ou": "Après chaque soirée",
+   "rec": [
+    "pich"
+   ]
+  },
+  {
+   "u": "a2-10",
+   "id": "horizons",
+   "t": "Trois routes de plus",
+   "indice": "Une carte, enfin à l'endroit.",
+   "r": "Le ciné-van part plus loin : trois destinations nouvelles, trois cartes postales.",
+   "img": "f30_2",
+   "ou": "Salle, Tournées",
+   "rec": []
+  },
+  {
+   "u": "a2-11",
+   "id": "entraineur",
+   "t": "Passer la rame",
+   "indice": "Tomber sept fois. Puis apprendre aux autres.",
+   "r": "Vannak entraîne l'équipe : chacun peut maintenant monter jusqu'au niveau 5.",
+   "img": "f31_5",
+   "ou": "Salle, Équipe",
+   "rec": [
+    "vannak"
+   ]
+  },
+  {
+   "u": "a2-12",
+   "id": "toit",
+   "t": "La nuit sur le toit",
+   "indice": "Des étoiles, un écran, et personne qui fait de bruit.",
+   "r": "Une fois par semaine, la soirée monte sur le toit : trois fois plus de recette.",
+   "img": "fest2_1",
+   "ou": "Salle, « Ouvrir les portes »",
+   "rec": []
+  }
+ ],
+ "livre": {
+  "a1-00": [
+   "អរគុណច្រើន!",
+   "Merci beaucoup !"
+  ],
+  "a1-01": [
+   "គាត់ឈ្មោះអ្វី?",
+   "Comment s'appelle-t-il ?"
+  ],
+  "a1-02": [
+   "ខ្ញុំចូលចិត្តមើលកុនណាស់",
+   "J'adore regarder des films."
+  ],
+  "a1-03": [
+   "ឡុកឡាក់ឆ្ងាញ់ណាស់",
+   "Le lok lak est très bon."
+  ],
+  "a1-04": [
+   "បងចង់ទៅណា?",
+   "Tu veux aller où ?"
+  ],
+  "a1-05": [
+   "ស្អាតណាស់! ឡូយ!",
+   "Très beau ! La classe !"
+  ],
+  "a1-06": [
+   "ឥឡូវម៉ោងប៉ុន្មានហើយ?",
+   "Il est quelle heure ?"
+  ],
+  "a1-07": [
+   "សូមបិទបង្អួច",
+   "S'il te plaît, ferme la fenêtre."
+  ],
+  "a1-08": [
+   "ខ្ញុំសប្បាយចិត្តព្រោះធូរហើយ",
+   "Je suis content parce que je vais mieux."
+  ],
+  "a1-09": [
+   "សប្បាយណាស់ខ្ញុំចង់ទៅម្ដងទៀត",
+   "C'était très agréable, je veux y retourner."
+  ],
+  "a1-10": [
+   "នេះជាការងារដែលខ្ញុំចូលចិត្ត",
+   "C'est le travail que j'aime."
+  ],
+  "a2-01": [
+   "ខ្ញុំសង្ឃឹមថាបងសប្បាយចិត្ត",
+   "J'espère que tu es heureux."
+  ],
+  "a2-02": [
+   "ខ្ញុំស្រឡាញ់ស្រុកកំណើតរបស់ខ្ញុំ",
+   "J'aime profondément mon village natal."
+  ],
+  "a2-03": [
+   "សុំទោស ខ្ញុំធ្វើឲ្យធ្នើររបស់បងខូចហើយ",
+   "Pardon ! J'ai cassé ton étagère."
+  ],
+  "a2-04": [
+   "ខ្ញុំចូលចិត្តមនុស្សស្មោះត្រង់ហើយកំប្លែង",
+   "J'aime les gens honnêtes et drôles."
+  ],
+  "a2-05": [
+   "បច្ចេកវិទ្យាផ្លាស់ប្ដូរលឿនណាស់",
+   "La technologie change très vite."
+  ],
+  "a2-06": [
+   "ឡើងកែវឡើង ជល់កែវ សុខភាពល្អទាំងអស់គ្នា",
+   "Levez vos verres ! Trinquons ! Bonne santé à tous !"
+  ],
+  "a2-07": [
+   "ត្រូវថែទាំសុខភាពឲ្យល្អ",
+   "Prends bien soin de ta santé."
+  ],
+  "a2-08": [
+   "ប្រាប់ការពិតមកខ្ញុំមក",
+   "Dis-moi la vérité, s'il te plaît."
+  ],
+  "a2-09": [
+   "កុំខ្ជះខ្ជាយទឹក បិទរ៉ូប៊ីណេ ពេលដុសធ្មេញ",
+   "Ne gaspille pas l'eau ! Ferme le robinet quand tu te brosses les dents."
+  ],
+  "a2-10": [
+   "លឿនឡើងយើងនឹងខករថភ្លើង",
+   "Dépêche-toi, on va rater le train !"
+  ],
+  "a2-11": [
+   "ខ្ញុំធ្វើខុសម្ដងទៀតហើយ",
+   "Je me suis encore trompé !"
+  ],
+  "a2-12": [
+   "ភូមិនេះស្ងប់ស្ងាត់ណាស់ ឮតែសត្វស្លាបយំ",
+   "Ce village est très paisible, on n'entend que les oiseaux."
+  ]
+ },
+ "public": {
+  "voisins": {
+   "n": "Les voisins",
+   "t": "v_habitue",
+   "g": [
+    "rire",
+    "coeur"
+   ],
+   "u": "a1-00",
+   "dit": "On veut juste une bonne soirée."
+  },
+  "commercants": {
+   "n": "Les commerçants",
+   "t": "v_ming",
+   "g": [
+    "rire",
+    "vrai"
+   ],
+   "u": "a1-00",
+   "dit": "On a fermé la boutique, on veut rire."
+  },
+  "familles": {
+   "n": "Les familles",
+   "t": "v_bopha",
+   "g": [
+    "coeur",
+    "rire"
+   ],
+   "u": "a1-02",
+   "km": "គ្រួសារ",
+   "fr": "famille",
+   "dit": "Un film pour les petits et pour les grands."
+  },
+  "etudiants": {
+   "n": "Les étudiants",
+   "t": "v_sela",
+   "g": [
+    "rire",
+    "frisson"
+   ],
+   "u": "a1-02",
+   "km": "និស្សិត",
+   "fr": "étudiant(e)",
+   "dit": "De quoi rire, ou de quoi crier."
+  },
+  "mamies": {
+   "n": "Les grands-mères",
+   "t": "v_yeay",
+   "g": [
+    "coeur",
+    "vrai"
+   ],
+   "u": "a1-02",
+   "km": "យាយ",
+   "fr": "grand-mère",
+   "dit": "Une belle histoire, avec de vrais gens."
+  },
+  "motos": {
+   "n": "Les chauffeurs",
+   "t": "v_client",
+   "g": [
+    "aventure",
+    "rire"
+   ],
+   "u": "a1-04",
+   "km": "ម៉ូតូ",
+   "fr": "moto",
+   "dit": "Quelque chose qui roule vite."
+  },
+  "amoureux": {
+   "n": "Les amoureux",
+   "t": "v_srey",
+   "g": [
+    "coeur",
+    "frisson"
+   ],
+   "u": "a1-05",
+   "km": "ក្រហម",
+   "fr": "rouge",
+   "dit": "Pleurer, ou se serrer l'un contre l'autre."
+  },
+  "sportifs": {
+   "n": "Les sportifs",
+   "t": "v_coach",
+   "g": [
+    "aventure"
+   ],
+   "u": "a1-08",
+   "km": "ហាត់ប្រាណ",
+   "fr": "faire du sport",
+   "dit": "De l'action, et un vainqueur."
+  },
+  "touristes": {
+   "n": "Les voyageurs",
+   "t": "v_cliente",
+   "g": [
+    "aventure",
+    "vrai"
+   ],
+   "u": "a1-09",
+   "km": "ភ្ញៀវ",
+   "fr": "client, invité",
+   "dit": "Voir du pays, le vrai."
+  },
+  "employes": {
+   "n": "Les employés",
+   "t": "v_chan",
+   "g": [
+    "rire",
+    "vrai"
+   ],
+   "u": "a1-10",
+   "km": "ការិយាល័យ",
+   "fr": "bureau",
+   "dit": "Rire de la journée qu'on a eue."
+  }
+ },
+ "soirs": [
+  {
+   "id": "calme",
+   "u": "a1-00",
+   "t": "Un soir comme les autres",
+   "r": "Le quartier passe, regarde l'affiche, et entre.",
+   "km": null,
+   "fr": null,
+   "pub": [
+    "voisins",
+    "commercants"
+   ],
+   "b": {}
+  },
+  {
+   "id": "langues",
+   "u": "a1-01",
+   "t": "Tout le monde vient d'ailleurs",
+   "r": "Des voisins, des visiteurs, et chacun demande à l'autre d'où il sort.",
+   "km": "មកពី",
+   "fr": "venir de",
+   "pub": [
+    "commercants",
+    "voisins"
+   ],
+   "b": {
+    "tip": 1.25
+   }
+  },
+  {
+   "id": "repas",
+   "u": "a1-02",
+   "t": "Grande tablée",
+   "r": "Trois générations dans la même file. Quelqu'un a oublié les billets.",
+   "km": "គ្រួសារ",
+   "fr": "famille",
+   "pub": [
+    "familles",
+    "mamies"
+   ],
+   "b": {}
+  },
+  {
+   "id": "campus",
+   "u": "a1-02",
+   "t": "Sortie des cours",
+   "r": "La fac ferme, et tout le monde a la même idée.",
+   "km": "និស្សិត",
+   "fr": "étudiant(e)",
+   "pub": [
+    "etudiants",
+    "voisins"
+   ],
+   "b": {}
+  },
+  {
+   "id": "marche",
+   "u": "a1-03",
+   "t": "Jour de marché",
+   "r": "Tout le monde a acheté des fruits, et tout le monde a soif.",
+   "km": "ផ្លែឈើ",
+   "fr": "fruits",
+   "pub": [
+    "mamies",
+    "familles"
+   ],
+   "b": {
+    "bar": 1.5
+   }
+  },
+  {
+   "id": "bouchon",
+   "u": "a1-04",
+   "t": "Embouteillage",
+   "r": "Le boulevard est bloqué. Autant attendre au cinéma.",
+   "km": "ម៉ូតូ",
+   "fr": "moto",
+   "pub": [
+    "motos",
+    "voisins"
+   ],
+   "b": {
+    "n": 1
+   }
+  },
+  {
+   "id": "pluie",
+   "u": "a1-05",
+   "t": "Il pleut",
+   "r": "Personne n'avait prévu de voir un film. Personne n'avait pris de parapluie non plus.",
+   "km": "ភ្លៀង",
+   "fr": "pluie, pleuvoir",
+   "pub": [
+    "amoureux",
+    "motos"
+   ],
+   "b": {
+    "n": 3
+   }
+  },
+  {
+   "id": "chaud",
+   "u": "a1-05",
+   "t": "Trop chaud",
+   "r": "La rue fond. On vient pour l'air, on reste pour le film.",
+   "km": "ក្ដៅ",
+   "fr": "chaud",
+   "pub": [
+    "etudiants",
+    "familles"
+   ],
+   "b": {
+    "bar": 2
+   }
+  },
+  {
+   "id": "joie",
+   "u": "a1-06",
+   "t": "Tout le monde est content",
+   "r": "On ne sait pas pourquoi. On ne pose pas la question.",
+   "km": "រីករាយ",
+   "fr": "ravi, content",
+   "pub": [
+    "voisins",
+    "amoureux"
+   ],
+   "b": {
+    "tip": 1.5
+   }
+  },
+  {
+   "id": "panne",
+   "u": "a1-07",
+   "t": "Panne de courant",
+   "r": "Tout le quartier est dans le noir. Sauf ton générateur.",
+   "km": "ដាច់ភ្លើង",
+   "fr": "coupure de courant",
+   "pub": [
+    "amoureux",
+    "etudiants"
+   ],
+   "b": {
+    "n": 2
+   }
+  },
+  {
+   "id": "match",
+   "u": "a1-08",
+   "t": "Soir de match",
+   "r": "Le match est fini. Ils veulent encore de l'action.",
+   "km": "ហាត់ប្រាណ",
+   "fr": "faire du sport",
+   "pub": [
+    "sportifs",
+    "motos"
+   ],
+   "b": {
+    "bar": 1.5
+   }
+  },
+  {
+   "id": "vacances",
+   "u": "a1-09",
+   "t": "Les vacances",
+   "r": "Des sacs à dos, des chapeaux, et une question toutes les deux minutes.",
+   "km": "ឈប់សម្រាក",
+   "fr": "être en congé, en vacances",
+   "pub": [
+    "touristes",
+    "familles"
+   ],
+   "b": {
+    "n": 2
+   }
+  },
+  {
+   "id": "paie",
+   "u": "a1-10",
+   "t": "Jour de paie",
+   "r": "Les portefeuilles sont pleins. Ce soir seulement.",
+   "km": "ប្រាក់ខែ",
+   "fr": "salaire",
+   "pub": [
+    "employes",
+    "sportifs"
+   ],
+   "b": {
+    "prix": 1.3
+   }
+  },
+  {
+   "id": "examen",
+   "u": "a1-10",
+   "t": "Résultats d'examen",
+   "r": "Ils ont réussi. Ils le disent à tout le monde, très fort.",
+   "km": "ប្រឡងជាប់",
+   "fr": "réussir un examen",
+   "pub": [
+    "etudiants",
+    "employes"
+   ],
+   "b": {
+    "tip": 1.5
+   }
+  },
+  {
+   "id": "province",
+   "u": "a2-01",
+   "t": "Le car de la province",
+   "r": "Partis à l'aube pour voir ton écran. Ils ont apporté des fleurs, et deux poules.",
+   "km": "ខេត្ត",
+   "fr": "la province",
+   "pub": [
+    "mamies",
+    "familles"
+   ],
+   "b": {
+    "n": 2
+   }
+  },
+  {
+   "id": "orage",
+   "u": "a2-02",
+   "t": "Le ciel gronde",
+   "r": "Un grand orage sur Phnom Penh. Les grands-mères racontent les anciens.",
+   "km": "ខ្លាច",
+   "fr": "avoir peur",
+   "pub": [
+    "mamies",
+    "amoureux"
+   ],
+   "b": {
+    "n": 2
+   }
+  },
+  {
+   "id": "cremaillere",
+   "u": "a2-03",
+   "t": "Pendaison de crémaillère",
+   "r": "Tout l'immeuble descend. Là-haut, il n'y avait qu'une chaise.",
+   "km": "ឡើងផ្ទះថ្មី",
+   "fr": "pendre la crémaillère",
+   "pub": [
+    "etudiants",
+    "voisins"
+   ],
+   "b": {
+    "bar": 1.5
+   }
+  },
+  {
+   "id": "jumeaux",
+   "u": "a2-04",
+   "t": "La fête des jumeaux",
+   "r": "Ils arrivent par deux. Ils paient par deux.",
+   "km": "កូនភ្លោះ",
+   "fr": "des jumeaux",
+   "pub": [
+    "familles",
+    "etudiants"
+   ],
+   "b": {
+    "prix": 1.25
+   }
+  },
+  {
+   "id": "reseau",
+   "u": "a2-05",
+   "t": "Plus d'Internet",
+   "r": "Tout le boulevard lève les yeux de son téléphone. Et voit ton affiche.",
+   "km": "អ៊ីនធឺណិត",
+   "fr": "internet",
+   "pub": [
+    "etudiants",
+    "employes"
+   ],
+   "b": {
+    "n": 3
+   }
+  },
+  {
+   "id": "noces",
+   "u": "a2-06",
+   "t": "Un mariage en face",
+   "r": "La noce traverse la rue, en robe et en costume.",
+   "km": "ជប់លៀង",
+   "fr": "le banquet, faire la fête",
+   "pub": [
+    "amoureux",
+    "familles"
+   ],
+   "b": {
+    "bar": 2,
+    "n": 1
+   }
+  },
+  {
+   "id": "garde",
+   "u": "a2-07",
+   "t": "Fin de garde",
+   "r": "L'hôpital change d'équipe. Ils veulent s'asseoir, et penser à autre chose.",
+   "km": "លំហែកាយ",
+   "fr": "se détendre",
+   "pub": [
+    "employes",
+    "amoureux"
+   ],
+   "b": {
+    "tip": 1.5
+   }
+  },
+  {
+   "id": "presse",
+   "u": "a2-08",
+   "t": "La télé est là",
+   "r": "Une caméra dans la file. Tout le monde se recoiffe.",
+   "km": "ថតវីដេអូ",
+   "fr": "filmer",
+   "pub": [
+    "employes",
+    "touristes"
+   ],
+   "b": {
+    "prix": 1.2
+   }
+  },
+  {
+   "id": "vert",
+   "u": "a2-09",
+   "t": "Soirée sans plastique",
+   "r": "Chacun vient avec son verre. Quelqu'un est venu avec une casserole.",
+   "km": "បរិស្ថាន",
+   "fr": "l'environnement",
+   "pub": [
+    "familles",
+    "employes"
+   ],
+   "b": {
+    "bar": 2
+   }
+  },
+  {
+   "id": "guides",
+   "u": "a2-10",
+   "t": "Un car de voyageurs",
+   "r": "Le guide a perdu la carte. Il a trouvé ton cinéma.",
+   "km": "ផ្សងព្រេង",
+   "fr": "l'aventure, partir à l'aventure",
+   "pub": [
+    "touristes",
+    "sportifs"
+   ],
+   "b": {
+    "n": 3
+   }
+  },
+  {
+   "id": "course",
+   "u": "a2-11",
+   "t": "Veille de course",
+   "r": "Toute l'équipe de pirogue est là. Ils tiennent à deux par fauteuil.",
+   "km": "ហ្វឹកហាត់",
+   "fr": "s'entraîner",
+   "pub": [
+    "sportifs",
+    "familles"
+   ],
+   "b": {
+    "bar": 1.5,
+    "n": 1
+   }
+  },
+  {
+   "id": "betes",
+   "u": "a2-12",
+   "t": "La nuit des bêtes",
+   "r": "Les gardiens du parc ont pris leur soirée. Ils parlent tout bas, par habitude.",
+   "km": "ឧទ្យានជាតិ",
+   "fr": "le parc national",
+   "pub": [
+    "touristes",
+    "mamies"
+   ],
+   "b": {
+    "prix": 1.25
+   }
+  }
+ ],
+ "travaux": {
+  "projo": {
+   "n": "Projecteur",
+   "ic": "ic_projo",
+   "eff": "Chaque soirée use la copie de {} %.",
+   "aff": [
+    36,
+    24,
+    14
+   ],
+   "val": [
+    1,
+    1.5,
+    2.5
+   ],
+   "des": [
+    "a1-00",
+    "a1-06",
+    "a2-05"
+   ],
+   "prix": [
+    0,
+    150000,
+    600000
+   ],
+   "noms": [
+    "La vieille lanterne",
+    "La lampe neuve",
+    "Le projecteur du futur"
+   ]
+  },
+  "bar": {
+   "n": "Bar",
+   "ic": "e_bar",
+   "eff": "{} commandes par soirée.",
+   "val": [
+    3,
+    4,
+    5
+   ],
+   "des": [
+    "a1-03",
+    "a1-08",
+    "a2-06"
+   ],
+   "prix": [
+    40000,
+    220000,
+    560000
+   ],
+   "noms": [
+    "La charrette",
+    "Le comptoir",
+    "Le grand bar"
+   ]
+  },
+  "reclame": {
+   "n": "Réclame",
+   "ic": "e_rec",
+   "eff": "+{} spectateur{s} chaque soir.",
+   "val": [
+    1,
+    2,
+    4
+   ],
+   "des": [
+    "a1-04",
+    "a1-10",
+    "a2-09"
+   ],
+   "prix": [
+    50000,
+    240000,
+    520000
+   ],
+   "noms": [
+    "Le panneau et le mégaphone",
+    "L'affiche lumineuse",
+    "L'enseigne géante"
+   ]
+  },
+  "son": {
+   "n": "Son",
+   "ic": "e_son",
+   "eff": "Billets +{} %.",
+   "val": [
+    10,
+    20,
+    35
+   ],
+   "des": [
+    "a1-05",
+    "a2-02",
+    "a2-08"
+   ],
+   "prix": [
+    60000,
+    280000,
+    640000
+   ],
+   "noms": [
+    "Le pavillon de cuivre",
+    "Les enceintes",
+    "Les colonnes dorées"
+   ]
+  },
+  "lum": {
+   "n": "Lumières",
+   "ic": "e_lum",
+   "eff": "+{} de prestige.",
+   "val": [
+    12,
+    26,
+    44
+   ],
+   "des": [
+    "a1-07",
+    "a2-01",
+    "a2-12"
+   ],
+   "prix": [
+    70000,
+    300000,
+    700000
+   ],
+   "noms": [
+    "La lanterne de papier",
+    "Le lustre à six branches",
+    "Le grand lustre"
+   ]
+  },
+  "air": {
+   "n": "Air frais",
+   "ic": "e_air",
+   "eff": "Pourboires +{} %.",
+   "val": [
+    25,
+    50,
+    100
+   ],
+   "des": [
+    "a1-08",
+    "a2-03",
+    "a2-11"
+   ],
+   "prix": [
+    80000,
+    320000,
+    680000
+   ],
+   "noms": [
+    "Un ventilateur",
+    "Deux ventilateurs",
+    "L'air conditionné"
+   ]
+  }
+ },
+ "postes": {
+  "caisse": {
+   "n": "La caisse",
+   "eff": "Pourboires +{} %",
+   "k": 8
+  },
+  "bar": {
+   "n": "Le bar",
+   "eff": "Bar +{} %",
+   "k": 8,
+   "u": "a1-03"
+  },
+  "salle": {
+   "n": "La salle",
+   "eff": "Billets +{} %",
+   "k": 3
+  },
+  "reclame": {
+   "n": "La réclame",
+   "eff": "+{} spectateur{s}",
+   "k": 0.5,
+   "u": "a1-04"
+  },
+  "cabine": {
+   "n": "La cabine",
+   "eff": "Usure des copies −{} %",
+   "k": 6
+  }
+ },
+ "equipe": {
+  "dara": [
+   "reclame",
+   "salle"
+  ],
+  "mealea": [
+   "caisse",
+   "salle"
+  ],
+  "sela": [
+   "salle",
+   "caisse"
+  ],
+  "bopha": [
+   "caisse",
+   "reclame"
+  ],
+  "ming": [
+   "bar",
+   "caisse"
+  ],
+  "srey": [
+   "reclame",
+   "caisse"
+  ],
+  "sok": [
+   "bar",
+   "salle"
+  ],
+  "coach": [
+   "salle",
+   "bar"
+  ],
+  "noir": [
+   "cabine",
+   "salle"
+  ],
+  "phal": [
+   "cabine",
+   "reclame"
+  ],
+  "chan": [
+   "caisse",
+   "cabine"
+  ],
+  "tola": [
+   "cabine",
+   "reclame"
+  ],
+  "kim": [
+   "bar",
+   "salle"
+  ],
+  "kom": [
+   "salle",
+   "bar"
+  ],
+  "chenda": [
+   "reclame",
+   "caisse"
+  ],
+  "doc": [
+   "salle",
+   "cabine"
+  ],
+  "pich": [
+   "bar",
+   "reclame"
+  ],
+  "vannak": [
+   "salle",
+   "reclame"
+  ],
+  "yeay": [
+   "caisse",
+   "salle"
+  ],
+  "vorn": [
+   "caisse",
+   "reclame"
+  ]
+ },
+ "festival": {
+  "1": "yeay",
+  "2": "vorn"
+ },
+ "carte": [
+  {
+   "id": "cafe",
+   "km": "កាហ្វេ",
+   "fr": "café"
+  },
+  {
+   "id": "the",
+   "km": "តែ",
+   "fr": "thé"
+  },
+  {
+   "id": "eau",
+   "km": "ទឹក",
+   "fr": "eau"
+  },
+  {
+   "id": "jus",
+   "km": "ទឹកក្រូច",
+   "fr": "jus d'orange"
+  },
+  {
+   "id": "banane",
+   "km": "ចេក",
+   "fr": "banane"
+  },
+  {
+   "id": "mangue",
+   "km": "ស្វាយ",
+   "fr": "mangue"
+  },
+  {
+   "id": "pain",
+   "km": "នំបុ័ង",
+   "fr": "pain"
+  },
+  {
+   "id": "glace",
+   "km": "ទឹកកក",
+   "fr": "glace (glaçons)"
+  }
+ ],
+ "places": {
+  "devant": [
+   "ខាងមុខ",
+   "devant"
+  ],
+  "derriere": [
+   "ខាងក្រោយ",
+   "derrière"
+  ],
+  "gauche": [
+   "ខាងឆ្វេង",
+   "à gauche"
+  ],
+  "droite": [
+   "ខាងស្ដាំ",
+   "à droite"
+  ]
+ },
+ "nombres": [
+  [
+   "មួយ",
+   "un"
+  ],
+  [
+   "ពីរ",
+   "deux"
+  ],
+  [
+   "បី",
+   "trois"
+  ],
+  [
+   "បួន",
+   "quatre"
+  ],
+  [
+   "ប្រាំ",
+   "cinq"
+  ]
+ ],
+ "personnes": [
+  [
+   "ម្នាក់",
+   "une personne"
+  ],
+  [
+   "ពីរនាក់",
+   "deux personnes"
+  ],
+  [
+   "បីនាក់",
+   "trois personnes"
+  ],
+  [
+   "បួននាក់",
+   "quatre personnes"
+  ],
+  [
+   "ប្រាំនាក់",
+   "cinq personnes"
+  ]
+ ],
+ "tournees": [
+  {
+   "id": "kampot",
+   "u": "a1-09",
+   "n": "Kampot",
+   "h": 2,
+   "r": "Le poivre, la rivière, et un écran entre deux cocotiers.",
+   "ri": 14000,
+   "pel": 8,
+   "g": "vrai"
+  },
+  {
+   "id": "battambang",
+   "u": "a1-09",
+   "n": "Battambang",
+   "h": 4,
+   "r": "Le vieux cinéma est fermé. Le tien arrive par la route.",
+   "ri": 24000,
+   "pel": 12,
+   "g": "coeur"
+  },
+  {
+   "id": "mondolkiri",
+   "u": "a1-09",
+   "n": "Mondolkiri",
+   "h": 8,
+   "r": "Des collines, du brouillard, et des spectateurs en couverture.",
+   "ri": 42000,
+   "pel": 20,
+   "g": "aventure"
+  },
+  {
+   "id": "kep",
+   "u": "a2-10",
+   "n": "Kep",
+   "h": 3,
+   "r": "Le crabe est offert avec le billet.",
+   "ri": 32000,
+   "pel": 10,
+   "g": "rire"
+  },
+  {
+   "id": "siemreap",
+   "u": "a2-10",
+   "n": "Siem Reap",
+   "h": 6,
+   "r": "Les temples d'un côté, ton film de l'autre.",
+   "ri": 62000,
+   "pel": 20,
+   "g": "aventure"
+  },
+  {
+   "id": "ratanakiri",
+   "u": "a2-10",
+   "n": "Ratanakiri",
+   "h": 12,
+   "r": "Personne n'a jamais vu d'écran aussi grand. Toi non plus.",
+   "ri": 105000,
+   "pel": 34,
+   "g": "frisson"
+  }
+ ],
+ "commandes": [
+  {
+   "id": "scenes",
+   "t": "Tourne {n} scène{s}",
+   "n": [
+    1,
+    2
+   ],
+   "si": null
+  },
+  {
+   "id": "etoiles",
+   "t": "Réussis une scène à trois étoiles",
+   "n": [
+    1
+   ],
+   "si": null
+  },
+  {
+   "id": "mots",
+   "t": "Ravive {n} mots",
+   "n": [
+    6,
+    10
+   ],
+   "si": "mem"
+  },
+  {
+   "id": "copies",
+   "t": "Restaure la copie d'un film",
+   "n": [
+    1
+   ],
+   "si": "mem"
+  },
+  {
+   "id": "singes",
+   "t": "Reprends {n} prises au Bêtisier",
+   "n": [
+    6,
+    10
+   ],
+   "si": "bet"
+  },
+  {
+   "id": "soirees",
+   "t": "Fais {n} soirée{s}",
+   "n": [
+    1,
+    2
+   ],
+   "si": "a1-00"
+  },
+  {
+   "id": "clients",
+   "t": "Réponds juste à {n} clients",
+   "n": [
+    5,
+    8
+   ],
+   "si": "a1-00"
+  },
+  {
+   "id": "coeurs",
+   "t": "Fais une soirée à trois cœurs",
+   "n": [
+    1
+   ],
+   "si": "a1-00"
+  },
+  {
+   "id": "pleine",
+   "t": "Remplis la salle : {n} spectateurs dans la même soirée",
+   "n": [
+    12,
+    14
+   ],
+   "si": "a1-02"
+  },
+  {
+   "id": "plateaux",
+   "t": "Sers {n} plateaux au bar",
+   "n": [
+    3,
+    5
+   ],
+   "si": "bar"
+  },
+  {
+   "id": "places",
+   "t": "Place {n} groupes dans le noir",
+   "n": [
+    3,
+    5
+   ],
+   "si": "a1-07"
+  },
+  {
+   "id": "rire",
+   "t": "Projette un film qui fait rire",
+   "n": [
+    1
+   ],
+   "si": "a1-02"
+  },
+  {
+   "id": "frisson",
+   "t": "Projette un film qui donne des frissons",
+   "n": [
+    1
+   ],
+   "si": "a1-04"
+  },
+  {
+   "id": "coeur",
+   "t": "Projette un film qui fait pleurer",
+   "n": [
+    1
+   ],
+   "si": "a1-05"
+  },
+  {
+   "id": "aventure",
+   "t": "Projette un film d'aventure",
+   "n": [
+    1
+   ],
+   "si": "a1-04"
+  },
+  {
+   "id": "travaux",
+   "t": "Fais des travaux",
+   "n": [
+    1
+   ],
+   "si": "eq"
+  },
+  {
+   "id": "tournees",
+   "t": "Envoie le ciné-van en tournée",
+   "n": [
+    1
+   ],
+   "si": "a1-09"
+  },
+  {
+   "id": "grammaire",
+   "t": "Relis une fiche de grammaire",
+   "n": [
+    1
+   ],
+   "si": null
+  },
+  {
+   "id": "lettres",
+   "t": "Fais une leçon chez l'affichiste",
+   "n": [
+    1
+   ],
+   "si": "aff"
+  }
+ ]
+}
