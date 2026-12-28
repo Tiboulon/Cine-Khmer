@@ -1391,7 +1391,7 @@
   }
  ],
  "commandes": [
-  {
+  {"id": "bobines", "t": "Restaure une bobine perdue", "n": [1], "si": "bob"}, {"id": "repliques", "t": "Dis {n} répliques à la cabine", "n": [5], "si": "cab"}, {
    "id": "scenes",
    "t": "Tourne {n} scène{s}",
    "n": [
